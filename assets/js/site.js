@@ -298,17 +298,33 @@
     var btns = $$('.rail-item', rail);
     var data = STAGES[key] || [];
     var num = $('.num', stage);
+    var stageBox = $('.stage-media', stage) || stage;
+    function fitStage(i) {
+      var im = imgs[i];
+      if (!im) return;
+      function apply() {
+        if (!im.naturalWidth || !im.naturalHeight) return;
+        stageBox.style.aspectRatio = im.naturalWidth + ' / ' + im.naturalHeight;
+        stageBox.style.maxWidth = (im.naturalWidth / im.naturalHeight < 1) ? '440px' : '620px';
+        stageBox.style.height = 'auto';
+        stageBox.style.minHeight = '0';
+      }
+      if (im.complete && im.naturalWidth) apply();
+      else im.addEventListener('load', apply, { once: true });
+    }
     function paintNum(i) {
       if (!num) return;
       var p = function (n) { return (n < 9 ? '0' : '') + (n + 1); };
       num.textContent = 'PLATE ' + p(i) + ' / ' + p(data.length - 1);
     }
+    fitStage(0);
     paintNum(0);
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var i = parseInt(btn.getAttribute('data-stage'), 10);
         btns.forEach(function (b) { b.classList.toggle('on', b === btn); });
         imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+        fitStage(i);
         paintNum(i);
         var d = data[i];
         if (d && cap) {
