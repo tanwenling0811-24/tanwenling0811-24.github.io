@@ -195,9 +195,12 @@
 
 /* From Uiverse.io by Saad3092003 - https://uiverse.io/Saad3092003/chatty-rabbit-71
    MIT License, Copyright (c) Saad3092003 (Saad Shaikh) */
-.uv-orb-wrap{position:absolute; right:clamp(10px,7vw,140px); top:clamp(30px,6vw,90px);
-  width:200px; height:200px; pointer-events:none; opacity:.9; z-index:0;
-  perspective:800px}
+.uv-bg{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
+.uv-orb-wrap{position:absolute; right:6vw; top:16vh;
+  width:320px; height:320px; pointer-events:none; opacity:.12; z-index:0;
+  perspective:1100px}
+.uv-orb-wrap{transform:scale(1.55); transform-origin:50% 50%}
+.uv-orb-wrap-b{right:auto; left:4vw; top:62vh; width:200px; height:200px; opacity:.09; transform:scale(1)}
 .uv-orb{position:relative; width:200px; height:200px; transform-style:preserve-3d;
   transition:.5s all; transform:rotateX(-25deg) rotateY(20deg)}
 .uv-orb-child{animation:uv-rotate 10s infinite linear; transform-style:preserve-3d;
@@ -220,3 +223,120 @@
 @media (prefers-reduced-motion:reduce){
   .uv-orb-child,.uv-inn,.uv-ripple .uv-ripple-anim{animation:none}
 }
+/* From Uiverse.io by roroland - https://uiverse.io/roroland/curly-stingray-36
+   MIT License, Copyright (c) roroland (RodrigoNoales (SonicByte))
+   适配：配色改成作品集朱砂 / 米白，位移与字号按缩略图尺寸等比缩小，动画与结构保持一致 */
+.uv-loading{position:absolute; inset:0; z-index:4; display:grid; place-items:center;
+  background:linear-gradient(180deg,#111418,#0B0D10);
+  opacity:1; transition:opacity .45s ease; pointer-events:none; overflow:hidden}
+.uv-loading.gone{opacity:0}
+.uv-loader{--col1:#E2542F; --col2:#F2E9DC;
+  font-size:12px; font-weight:600; letter-spacing:.16em; perspective:800px; position:relative}
+.uv-loader .uv-text{
+  animation:uv-anim 20s linear infinite, uv-move 10s linear infinite 1s;
+  color:transparent;
+  background-image:linear-gradient(90deg,var(--col1) 0%,var(--col2) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  background-size:100%; background-repeat:no-repeat;
+  transform:skew(5deg,-5deg); position:relative; margin:0; white-space:nowrap;
+}
+.uv-loader::after,.uv-loader::before,.uv-loader .uv-text::after,.uv-loader .uv-text::before{
+  perspective:800px;
+  animation:uv-anim 2s ease-in-out infinite, uv-dot 10s ease-out alternate infinite, uv-move 10s linear infinite 1s;
+  content:'●'; color:var(--col1); position:absolute; font-size:6px; line-height:1;
+  translate:-14px 26px; width:4px; height:4px;
+}
+.uv-loader::before{animation-delay:3s}
+.uv-loader .uv-text::before{color:var(--col2); animation-delay:2s}
+.uv-loader .uv-text::after{color:var(--col2)}
+@keyframes uv-anim{
+  0%,100%{text-shadow:1px 0 1px rgba(179,158,158,.5)}
+  50%{background-size:0%; background-position-x:left; text-shadow:1px 4px 3px rgba(179,158,158,.85)}
+}
+@keyframes uv-move{
+  50%{translate:0 0; rotate:x 60deg; transform:skew(-5deg,5deg)}
+}
+@keyframes uv-dot{
+  0%,100%{translate:-14px 16px}
+  50%{translate:34px -12px; scale:.5; opacity:.85}
+}
+@media (prefers-reduced-motion:reduce){
+  .uv-loader,.uv-loader::after,.uv-loader::before,.uv-loader .uv-text,
+  .uv-loader .uv-text::after,.uv-loader .uv-text::before{animation:none}
+}
+/* From Uiverse.io by andrew-manzyk - https://uiverse.io/andrew-manzyk/unlucky-mouse-21
+   MIT License, Copyright (c) andrew-manzyk (Andrew Manzyk)
+   适配：把 Scrolling Loader 的扫光节奏与抖动细线移植成按钮 hover 效果（节奏参数原样保留） */
+.btn::after{
+  content:""; position:absolute; inset:-1px; z-index:-1; pointer-events:none; opacity:0;
+  background:linear-gradient(100deg,transparent 26%,rgba(255,255,255,.5) 46%,rgba(255,255,255,.18) 56%,transparent 74%);
+  transform:translateX(-120%);
+}
+.btn::before{
+  content:""; position:absolute; left:50%; bottom:6px; width:44%; height:1px; margin-left:-22%;
+  z-index:-1; pointer-events:none; opacity:0; border-radius:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);
+  transform:translateX(-95%);
+}
+.btn:hover::after,.btn:focus-visible::after{
+  opacity:1; animation:uv-bscan 2s cubic-bezier(.1,.6,.9,.4) infinite;
+}
+.btn:hover::before,.btn:focus-visible::before{
+  opacity:1; animation:uv-bline 2s cubic-bezier(.5,.8,.5,.2) infinite;
+}
+.btn-ghost::after{background:linear-gradient(100deg,transparent 26%,rgba(255,255,255,.32) 46%,rgba(255,255,255,.12) 56%,transparent 74%)}
+.btn-ghost::before{background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.55) 50%,transparent 100%)}
+@keyframes uv-bscan{
+  0%{transform:translateX(-120%)}
+  60%{transform:translateX(120%)}
+  100%{transform:translateX(120%)}
+}
+@keyframes uv-bline{
+  0%{transform:translateX(-95%)}
+  50%{transform:translateX(95%)}
+  100%{transform:translateX(-95%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:hover::after,.btn:focus-visible::after,.btn:hover::before,.btn:focus-visible::before{animation:none}
+}
+/* From Uiverse.io by ilkhoeri - https://uiverse.io/ilkhoeri/swift-panda-38
+   MIT License, Copyright (c) ilkhoeri (ilkhoeri)
+   适配：卡片改成六张项目封面（contain 不裁切），容器尺寸与人称按作品集座位等比缩小 */
+.uv-ring-band{
+  display:grid; grid-template-columns:minmax(0,560px) minmax(0,340px); justify-content:center; gap:clamp(18px,3vw,56px);
+  align-items:center; margin-bottom:clamp(26px,3vw,44px); padding:clamp(16px,1.8vw,26px);
+  border:1px solid var(--line); border-radius:var(--r-xl);
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.006));
+  overflow:hidden;
+}
+.uv-ring{order:2; position:relative; height:272px; width:100%; display:flex; align-items:center; justify-content:center;
+  perspective:700px; overflow:hidden}
+.uv-ring-inner{
+  --w:86px; --h:118px; --tz:112px;
+  position:relative; width:var(--w); height:var(--h); transform-style:preserve-3d;
+  animation:uv-ring-rot 22s linear infinite;
+  transform:perspective(700px) rotateX(-15deg) rotateY(0);
+}
+.uv-ring-inner:hover,.uv-ring:hover .uv-ring-inner{animation-play-state:paused}
+.uv-ring-card{
+  position:absolute; inset:0; display:block; overflow:hidden;
+  border:1px solid rgba(255,255,255,.22); border-radius:12px;
+  background:#0B0D10; box-shadow:0 10px 30px -14px rgba(0,0,0,.9);
+  transform:rotateY(calc((360deg / var(--q)) * var(--i))) translateZ(var(--tz));
+  transition:border-color .4s var(--ease),box-shadow .4s var(--ease);
+}
+.uv-ring-card img{width:100%; height:100%; object-fit:contain; background:#0B0D10; padding:7px; border-radius:11px}
+.uv-ring-card::after{content:""; position:absolute; inset:0; pointer-events:none; border-radius:11px;
+  background:linear-gradient(180deg,rgba(8,10,12,.02) 30%,rgba(8,10,12,.34))}
+.uv-ring-card:hover{border-color:rgba(255,255,255,.6); box-shadow:0 16px 40px -14px rgba(0,0,0,1), 0 0 0 1px rgba(255,255,255,.2)}
+.uv-ring-txt{order:1; max-width:54ch}
+.uv-ring-lede{font-size:14.5px; line-height:1.9; color:var(--tx-2); margin-top:10px}
+.uv-ring-hint{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; color:var(--tx-3); margin-top:14px; line-height:2}
+@keyframes uv-ring-rot{
+  from{transform:perspective(700px) rotateX(-15deg) rotateY(0)}
+  to{transform:perspective(700px) rotateX(-15deg) rotateY(1turn)}
+}
+@media (max-width:780px){ .uv-ring-band{display:none} }
+@media (prefers-reduced-motion:reduce){ .uv-ring-inner{animation:none; transform:perspective(700px) rotateX(-15deg) rotateY(-18deg)} }
+/* 封面环点击后的落点高亮 */
+.card.uv-flash{border-color:rgba(255,255,255,.55) !important; box-shadow:0 0 0 1px rgba(255,255,255,.22), 0 24px 60px -28px rgba(0,0,0,.9)}

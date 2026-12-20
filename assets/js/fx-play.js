@@ -197,4 +197,59 @@
       if (window.__toast) window.__toast('彩蛋 03 — 换成了半亩茶的深苔绿，刷新即还原');
     }
   });
+  /* ---------- 8. 图片加载态（Uiverse: roroland / curly-stingray-36） ---------- */
+  (function imgLoader () {
+    var SEL = '.card-media img, .film-strip img, .post-media img, .stage-media img, .mq-item img';
+    var imgs = $$(SEL);
+    if (!imgs.length) return;
+
+    function makeMask (img) {
+      var host = img.parentElement;
+      if (!host) return null;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      var m = d.createElement('div');
+      m.className = 'uv-loading';
+      m.innerHTML = '<div class="uv-loader"><p class="uv-text">loading</p></div>';
+      host.appendChild(m);
+      return m;
+    }
+    function settle (img, mask) {
+      mask.classList.add('gone');
+      setTimeout(function () { if (mask.parentNode) mask.parentNode.removeChild(mask); }, 620);
+    }
+    function watch (img) {
+      if (img.dataset.uvSkinned) return;
+      img.dataset.uvSkinned = '1';
+      if (img.complete && img.naturalWidth) return;      // 已在缓存里，不闪加载层
+      var mask = makeMask(img);
+      if (!mask) return;
+      var done = function () { settle(img, mask); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    }
+
+    if (!('IntersectionObserver' in window)) { imgs.forEach(watch); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { watch(e.target); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '300px' });
+    imgs.forEach(function (i) { io.observe(i); });
+  })();
+  /* ---------- 9. 封面环：点击跳到对应项目卡（Uiverse: ilkhoeri / swift-panda-38） ---------- */
+  (function coverRing () {
+    var ring = $('.uv-ring');
+    if (!ring) return;
+    ring.addEventListener('click', function (e) {
+      var a = e.target.closest('.uv-ring-card');
+      if (!a) return;
+      e.preventDefault();
+      var key = a.getAttribute('data-goto');
+      var card = $('.work-grid .card[data-gallery="' + key + '"]');
+      if (!card) return;
+      card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      card.classList.add('uv-flash');
+      setTimeout(function () { card.classList.remove('uv-flash'); }, 1300);
+    });
+  })();
 })();
