@@ -14,11 +14,11 @@
 .nv i:first-child{font-size:12px; letter-spacing:.06em; color:var(--tx-2)}
 .nv i:first-child b{font-family:var(--mono); font-size:9.4px; font-weight:400; letter-spacing:.13em; color:var(--tx-3); margin-right:3px; transition:color .3s}
 .nv i:last-child{transform:translateY(100%); font-family:var(--mono); font-size:9.6px; letter-spacing:.04em; color:var(--accent)}
-.nav-links a:hover .nv i:first-child,
-.nav-links a.active .nv i:first-child{transform:translateY(-100%)}
-.nav-links a:hover .nv i:last-child,
-.nav-links a.active .nv i:last-child{transform:none}
+.nav-links a:hover .nv i:first-child{transform:translateY(-100%)}
+.nav-links a:hover .nv i:last-child{transform:none}
 .nav-links a:hover .nv i:first-child b{color:var(--accent)}
+.nav-links a.active .nv i:first-child b{color:var(--accent)}
+.nav-links a.active .nv i:first-child{color:var(--tx)}
 
 /* ---------- 2. 手写体 + 像素方块 ---------- */
 .script{
