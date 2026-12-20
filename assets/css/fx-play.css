@@ -128,7 +128,7 @@
   position:relative; display:inline-block; padding:12px 30px;
   font-weight:600; font-size:15px; letter-spacing:.04em; line-height:1.2;
   white-space:nowrap; text-decoration:none;
-  background-image:linear-gradient(to right,#8b8f96 0,#ffffff 10%,#7d828a 20%);
+  background-image:linear-gradient(to right,#AEB3BA 0,#ffffff 10%,#9AA0A8 20%);
   background-size:200px 100%; background-position:0 0; background-repeat:repeat-x;
   -webkit-background-clip:text; background-clip:text;
   -webkit-text-fill-color:transparent; color:transparent;
