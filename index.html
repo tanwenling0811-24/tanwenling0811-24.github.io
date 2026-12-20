@@ -21,25 +21,15 @@
 <link rel="stylesheet" href="assets/css/fx-ambient.css">
 <link rel="stylesheet" href="assets/css/fx-play.css">
 <link rel="preload" as="image" href="assets/obj/nib.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/zen-old-mincho-500.woff2" crossorigin>
 </head>
 <body>
 
 <div class="progress" aria-hidden="true"></div>
 
-<!-- From Uiverse.io by Saad3092003 - https://uiverse.io/Saad3092003/chatty-rabbit-71
-     MIT License, Copyright (c) Saad3092003 (Saad Shaikh) -->
-<div class="uv-bg" aria-hidden="true">
-  <div class="uv-orb-wrap">
-    <div class="uv-orb">
-      <div class="uv-orb-child"><span class="uv-inn"></span></div>
-    </div>
-  </div>
-  <div class="uv-orb-wrap uv-orb-wrap-b">
-    <div class="uv-orb">
-      <div class="uv-orb-child"><span class="uv-inn"></span></div>
-    </div>
-  </div>
-</div>
+<!-- From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/afraid-sheep-52
+     MIT License, Copyright (c) jeremysocial (nr.bln) -->
+<div class="uv-bg" aria-hidden="true"></div>
 
 <div class="cursor-dot" aria-hidden="true"></div>
 <div class="cursor-ring" aria-hidden="true"></div>
@@ -71,36 +61,42 @@
   <section class="hero wrap">
     <div class="hero-head">
       <p class="eyebrow">Portfolio 2026 · 数字媒体艺术 2026 届 · 独立完成</p>
-      <p class="loc">求职 深圳 / 广州<br>平面设计 · AI 与商业设计</p>
     </div>
 
-    <div class="hero-mid">
-      <p class="hero-cn">汤文琳 <span>TANG WENLIN / GRAPHIC &amp; AI DESIGN</span></p>
-      <h1 class="hero-name chrome"><span class="w">TANG</span><span class="w">WENLIN</span></h1>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <img class="hero-obj" src="assets/obj/nib.webp" alt="" aria-hidden="true" fetchpriority="high">
+    <div class="hp-name-wrap">
+      <h1 class="hero-name chrome" aria-label="TANG WENLIN"><span class="w">TANG</span><span class="w">WENLIN</span></h1>
+      <p class="hp-sub">汤文琳 <span>TANG WENLIN / GRAPHIC &amp; AI DESIGN</span></p>
     </div>
 
-    <div class="hero-foot">
-      <div>
-        <p class="hero-lede">
-          把想法做成<b>能交付的东西</b>。做过官方号短视频，也独立跑完两套品牌视觉与 IP 提案——从判断「给谁看」，
-          到标志、识别规范、包装结构、门店场景，一路落到能印刷、能上架、能进店的文件。
-        </p>
-        <div class="hero-tags">
-          <span class="tag">品牌视觉</span>
-          <span class="tag">IP 形象</span>
-          <span class="tag">包装结构</span>
-          <span class="tag">城市字体</span>
-          <span class="tag">影像动效</span>
-        </div>
-      </div>
-      <div class="hero-cta">
-        <a class="btn btn-accent" href="#work" data-cursor="hot">看 6 个项目 <span class="ar">→</span></a>
-        <a class="btn btn-ghost" href="assets/pdf/tangwenlin-portfolio.pdf" download data-cursor="hot">下载 PDF 作品集</a>
+    <div class="hp-stage">
+      <div class="hp-obj" id="hpObj">
+        <img class="hero-obj" src="assets/obj/nib.webp" alt="铬合金钢笔尖" fetchpriority="high">
+        <span class="hp-glare" aria-hidden="true"></span>
       </div>
     </div>
 
+    <div class="hp-foot">
+      <p class="hp-tag">平面设计 / AI 与商业设计<br>求职 深圳 · 广州 · 可即刻到岗</p>
+      <div class="hp-cta">
+        <a class="btn btn-accent" href="#work" data-cursor="hot">看六个项目 <span class="ar">→</span></a>
+        <a class="btn btn-ghost" href="assets/pdf/tangwenlin-portfolio.pdf" download data-cursor="hot">下载作品集 PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTRO ============ -->
+  <section class="intro wrap">
+    <p class="hero-lede">
+      把想法做成<b>能交付的东西</b>。做过官方号短视频，也独立跑完两套品牌视觉与 IP 提案——从判断「给谁看」，
+      到标志、识别规范、包装结构、门店场景，一路落到能印刷、能上架、能进店的文件。
+    </p>
+    <div class="hero-tags">
+      <span class="tag">品牌视觉</span>
+      <span class="tag">IP 形象</span>
+      <span class="tag">包装结构</span>
+      <span class="tag">城市字体</span>
+      <span class="tag">影像动效</span>
+    </div>
     <ul class="hero-stats">
       <li class="stat"><b data-count="6">0</b><span>个完整项目</span></li>
       <li class="stat"><b data-count="200" data-suffix="+">0</b><span>SKU 上架与迭代</span></li>
@@ -108,9 +104,7 @@
       <li class="stat"><b data-count="2">0</b><span>支品牌广告片</span></li>
       <li class="stat"><b>前 10<em style="font-style:normal;font-size:.6em">%</em></b><span>专业排名</span></li>
     </ul>
-
   </section>
-
   <!-- ============ MARQUEE ============ -->
   <div class="marquee">
     <div class="mq-track" id="mqTrack">

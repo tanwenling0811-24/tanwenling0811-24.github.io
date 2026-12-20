@@ -149,8 +149,11 @@
     var stats = $('.hero-stats'); if (stats) cio.observe(stats);
   } else runCounters();
 
-  /* ---------------- hero name auto-fit ---------------- */
+  /* ---------------- hero name auto-fit ----------------
+     新版首屏（.hp-name-wrap）的字体贴合由 fx-play.js 的 heroOpening() 统一处理，
+     这里只在旧结构下兜底，避免两套逻辑互改字号导致溢出 */
   var heroName = $('.hero-name');
+  if (heroName && !$('.hp-name-wrap')) {
   function fitName() {
     if (!heroName) return;
     var words = $$('.w', heroName);
@@ -181,6 +184,7 @@
   fitName();
   addEventListener('resize', function () { clearTimeout(fitName._t); fitName._t = setTimeout(fitName, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(fitName, 60); });
+  }
 
   /* ---------------- cursor ---------------- */
   if (fine && !reduce) {

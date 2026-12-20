@@ -252,4 +252,75 @@
       setTimeout(function () { card.classList.remove('uv-flash'); }, 1300);
     });
   })();
+  /* ---------- 10. 首屏开场：名字撑满一行 + 主体随光标磁吸 ---------- */
+  (function heroOpening () {
+    var name = $('.hero-name');
+    var wrap = $('.hp-name-wrap');
+    function fitName () {
+      if (!name || !wrap) return;
+      var ws = $$('.hero-name > .w', name);
+      if (!ws.length) return;
+      var mobile = innerWidth < 761;
+      var target = wrap.clientWidth - 4;
+      var cap = mobile ? 96 : 320;
+
+      function lineWidth (w) {
+        var rng = document.createRange();
+        rng.selectNodeContents(w);
+        return rng.getBoundingClientRect().width;
+      }
+      function contentWidth () {
+        if (mobile) {
+          var max = 0;
+          ws.forEach(function (w) { var v = lineWidth(w); if (v > max) max = v; });
+          return max;
+        }
+        var first = ws[0].getBoundingClientRect();
+        var last = ws[ws.length - 1].getBoundingClientRect();
+        return last.right - first.left;
+      }
+
+      // 字体宽度非线性可预估，先按 100px 估一次，再迭代收敛两次
+      var size = cap;
+      name.style.fontSize = size + 'px';
+      var w = contentWidth();
+      if (!w) return;
+      if (w > target) size = Math.min(cap, size * target / w);
+      name.style.fontSize = size.toFixed(2) + 'px';
+      for (var i = 0; i < 2; i++) {
+        var now = contentWidth();
+        if (!now || Math.abs(now - target) < 1.5) break;
+        size = Math.min(cap, size * target / now);
+        name.style.fontSize = size.toFixed(2) + 'px';
+      }
+    }
+    fitName();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fitName);
+    var t = null;
+    addEventListener('resize', function () {
+      clearTimeout(t); t = setTimeout(fitName, 140);
+    }, { passive: true });
+
+    var obj = $('#hpObj');
+    if (!obj) return;
+    var glare = $('.hp-glare', obj);
+    if (reduce || !matchMedia('(pointer:fine)').matches) return;
+    var raf = null, tx = 0, ty = 0, rx = 0, ry = 0;
+    addEventListener('pointermove', function (e) {
+      var r = obj.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (r.width / 2 + 300)));
+      var ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (r.height / 2 + 300)));
+      tx = nx * 18; ty = ny * 16; ry = nx * 9; rx = -ny * 7;
+      if (glare) {
+        glare.style.setProperty('--gx', (50 + nx * 26).toFixed(1) + '%');
+        glare.style.setProperty('--gy', (42 + ny * 24).toFixed(1) + '%');
+      }
+      if (!raf) raf = requestAnimationFrame(function () {
+        raf = null;
+        obj.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0) rotateX(' +
+          rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      });
+    }, { passive: true });
+  })();
 })();

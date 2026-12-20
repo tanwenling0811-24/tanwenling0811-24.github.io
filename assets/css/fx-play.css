@@ -193,35 +193,22 @@
   100%{box-shadow:0 0 0 20px rgba(255,255,255,.1),0 0 0 40px rgba(255,255,255,.1),0 0 0 60px rgba(255,255,255,.1),0 0 0 80px rgba(255,255,255,0)}
 }
 
-/* From Uiverse.io by Saad3092003 - https://uiverse.io/Saad3092003/chatty-rabbit-71
-   MIT License, Copyright (c) Saad3092003 (Saad Shaikh) */
-.uv-bg{position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden}
-.uv-orb-wrap{position:absolute; right:6vw; top:16vh;
-  width:320px; height:320px; pointer-events:none; opacity:.10; z-index:0;
-  perspective:1100px}
-.uv-orb-wrap{transform:scale(1.55); transform-origin:50% 50%}
-.uv-orb-wrap-b{right:auto; left:4vw; top:62vh; width:200px; height:200px; opacity:.07; transform:scale(1)}
-.uv-orb{position:relative; width:200px; height:200px; transform-style:preserve-3d;
-  transition:.5s all; transform:rotateX(-25deg) rotateY(20deg)}
-.uv-orb-child{animation:uv-rotate 10s infinite linear; transform-style:preserve-3d;
-  position:absolute; width:100%; height:100%}
-.uv-orb-child::after{content:""; position:absolute; width:100%; height:100%;
-  filter:blur(20px); box-shadow:0 0 200px 15px rgba(255,255,255,.55);
-  transform:rotateX(90deg) scale(1.1) translateZ(-120px)}
-.uv-inn{position:absolute; width:100%; height:100%; background:linear-gradient(150deg,#F5F2EC,#CFC9BE);
-  border:1px solid rgba(255,255,255,.5); box-shadow:inset 0 0 40px rgba(0,0,0,.25);
-  transform:rotateX(90deg) translateZ(100px); animation:uv-updown 4s infinite ease-in-out}
-@keyframes uv-rotate{0%{transform:rotate3d(0,1,0,0deg)}100%{transform:rotate3d(0,1,0,360deg)}}
-@keyframes uv-updown{
-  0%{transform:translateY(100px) rotateX(90deg) translateZ(100px)}
-  50%{transform:translateY(200px) rotateX(90deg) translateZ(100px)}
-  100%{transform:translateY(100px) rotateX(90deg) translateZ(100px)}
+/* From Uiverse.io by jeremyssocial - https://uiverse.io/jeremyssocial/afraid-sheep-52
+   MIT License, Copyright (c) jeremysocial (nr.bln)
+   适配：底色换成站点的近黑，条带亮度压到 #111319，45° 斜纹缓慢平移，节奏与源码一致（4s / 40px） */
+.uv-bg{
+  position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+  background:linear-gradient(135deg,#08090B 25%,#0F1117 25%,#0F1117 50%,#08090B 50%,#08090B 75%,#0F1117 75%,#0F1117);
+  background-size:40px 40px;
+  animation:uv-bg-move 4s linear infinite;
 }
-#contact{position:relative; overflow:hidden}
-#contact > *:not(.uv-orb-wrap){position:relative; z-index:1}
-@media (max-width:900px){ .uv-orb-wrap{display:none} }
+@keyframes uv-bg-move{
+  0%{background-position:0 0}
+  100%{background-position:40px 40px}
+}
 @media (prefers-reduced-motion:reduce){
-  .uv-orb-child,.uv-inn,.uv-ripple .uv-ripple-anim{animation:none}
+  .uv-bg{animation:none}
+  .uv-ripple .uv-ripple-anim{animation:none}
 }
 /* From Uiverse.io by roroland - https://uiverse.io/roroland/curly-stingray-36
    MIT License, Copyright (c) roroland (RodrigoNoales (SonicByte))
@@ -340,3 +327,81 @@
 @media (prefers-reduced-motion:reduce){ .uv-ring-inner{animation:none; transform:perspective(700px) rotateX(-15deg) rotateY(-18deg)} }
 /* 封面环点击后的落点高亮 */
 .card.uv-flash{border-color:rgba(255,255,255,.55) !important; box-shadow:0 0 0 1px rgba(255,255,255,.22), 0 24px 60px -28px rgba(0,0,0,.9)}
+/* ===== §10 首屏开场（参考 living-portrait-hero：巨字 + 悬浮主体 + 底部信息） ===== */
+.hero{justify-content:flex-start; padding-top:clamp(82px,10.5vh,118px); padding-bottom:clamp(18px,3vh,34px)}
+.hp-name-wrap{position:relative; z-index:2; margin-top:clamp(8px,1.8vh,22px); overflow:hidden}
+.hero-name{justify-content:flex-start; font-family:var(--serif); font-weight:500; font-size:clamp(52px,13vw,236px); line-height:.92; letter-spacing:.005em}
+.hp-sub{display:flex; align-items:center; gap:12px; margin-top:clamp(8px,1.6vh,16px);
+  font-family:var(--serif); font-size:clamp(13px,1.05vw,17px); letter-spacing:.14em; color:var(--tx-2)}
+.hp-sub span{font-family:var(--mono); font-size:10px; letter-spacing:.2em; color:var(--tx-3); text-transform:uppercase}
+.hp-stage::before{content:""; position:absolute; left:50%; top:50%; width:min(56vw,720px); aspect-ratio:1; translate:-50% -50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(168,180,200,.16),rgba(216,71,43,.06) 44%,transparent 68%); filter:blur(10px)}
+.hp-stage{position:relative; z-index:3; flex:1; display:flex; align-items:center; justify-content:center;
+  min-height:clamp(200px,30vh,380px); margin-top:clamp(-16px,-1.2vw,0px); perspective:900px}
+.hp-obj{position:relative; width:max-content; display:grid; place-items:center;
+  transition:transform .5s var(--ease); will-change:transform; transform-style:preserve-3d}
+.hp-obj .hero-obj{position:static; left:auto; top:auto; width:auto; height:clamp(230px,42vh,470px); display:block;
+  transform:none; animation:floaty 9s ease-in-out infinite;
+  filter:drop-shadow(0 44px 70px rgba(0,0,0,.78)) drop-shadow(0 6px 18px rgba(0,0,0,.5));
+  pointer-events:auto; cursor:pointer; user-select:none; -webkit-user-drag:none}
+.hp-glare{position:absolute; inset:-6% -10%; pointer-events:none; border-radius:50%;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,42%), rgba(255,255,255,.62), rgba(255,255,255,.10) 26%, rgba(255,255,255,0) 46%);
+  mix-blend-mode:screen; opacity:.55; filter:blur(2px); transition:opacity .4s}
+.hp-obj:hover .hp-glare{opacity:.85}
+.hp-foot{position:relative; z-index:4; display:flex; align-items:flex-end; justify-content:space-between;
+  gap:clamp(16px,3vw,48px); margin-top:clamp(6px,1.6vh,20px)}
+.hp-tag{font-family:var(--mono); font-size:clamp(10px,.92vw,11.5px); line-height:2; letter-spacing:.16em;
+  color:var(--tx-2); text-transform:uppercase}
+.hp-cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+
+/* 首屏下面的介绍带：原来首屏里的那段话、能力标签与数字挪到这里 */
+.intro{position:relative; padding-block:clamp(30px,4.6vw,60px) 0}
+.intro .hero-lede{max-width:56ch}
+.intro .hero-tags{margin-top:16px}
+.intro .hero-stats{margin-top:clamp(24px,3.4vw,44px)}
+
+@media (max-width:760px){
+  .hero{padding-top:clamp(116px,16.5vh,158px); padding-bottom:clamp(14px,2.4vh,22px)}
+  .hero-name{flex-direction:column; gap:0; font-size:min(16.2vw,64px); line-height:1.06}
+  .hp-sub{flex-wrap:wrap; gap:8px; font-size:12px; letter-spacing:.1em}
+  .hp-stage{min-height:clamp(170px,26vh,260px); margin-top:6px}
+  .hp-obj{width:auto}
+  .hp-obj .hero-obj{width:auto; height:clamp(150px,24vh,210px); transform:none; margin:0; opacity:1}
+  .hp-foot{flex-direction:column; align-items:flex-start; gap:16px; margin-top:12px}
+  .hp-cta{justify-content:flex-start; width:100%}
+  .hp-cta .btn{flex:1 1 auto; justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .hp-obj .hero-obj{animation:none}
+}
+
+/* ============================================================
+   §11 小字框（tag / chip）：hover 从左向右填色
+   From Uiverse.io by alexroumi - https://uiverse.io/alexroumi/shy-sloth-91
+   MIT License, Copyright (c) alexroumi (Alexander Roumeliotis)
+   ============================================================ */
+/* 中文大标题在宋朝体下 600 偏细，统一提到 700 */
+.sec-title,.case-title,.card-title,.film-info h4,.contact h2{font-weight:700}
+.tag,.chip{
+  position:relative; z-index:1; isolation:isolate; overflow:hidden;
+  box-shadow:0 4px 14px -8px rgba(0,0,0,.55);
+  transition:color 250ms,border-color 250ms,background 250ms,transform .3s var(--ease);
+}
+.tag::before,.chip::before{
+  content:""; position:absolute; left:0; top:0; height:100%; width:0;
+  border-radius:inherit; background:var(--accent); z-index:-1;
+  transition:width 250ms;
+}
+.tag:hover,.chip:not(.on):hover{border-color:transparent; background:transparent; color:#fff}
+.tag:hover::before,.chip:not(.on):hover::before{width:100%}
+.chip:not(.on):hover i{color:rgba(255,255,255,.72)}
+.tag:hover{transform:translateY(-1px)}
+
+/* 浅色区（#about）里同样填朱砂、字转白 */
+.paper .tag{background:transparent}
+.paper .tag:hover{color:#fff; border-color:transparent; background:transparent}
+
+@media (prefers-reduced-motion:reduce){
+  .tag::before,.chip::before{transition:none}
+  .tag:hover{transform:none}
+}
