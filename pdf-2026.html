@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>汤文琳 · 作品集 2026</title>
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Source Han Sans CN", "思源黑体", "Microsoft YaHei", sans-serif;
+    color: #14161A;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  .p {
+    position: relative;
+    width: 1123px; height: 794px;
+    padding: 46px 56px 42px;
+    background: #FFFFFF;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex; flex-direction: column;
+  }
+  .p:last-child { page-break-after: auto; break-after: auto; }
+  .p.alt { background: #F4F3EF; }
+  .p.dark { background: #14161A; color: #F2F1ED; }
+
+  /* ---- chrome ---- */
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .eyebrow { font-size: 8.6px; letter-spacing: .2em; text-transform: uppercase; color: #94989D; font-weight: 400; }
+  .eyebrow b { color: #1E3A31; font-weight: 500; letter-spacing: .2em; }
+  .idmark { font-size: 8.6px; letter-spacing: .18em; text-transform: uppercase; color: #B4B8BC; font-weight: 400; }
+  .p.dark .eyebrow, .p.dark .idmark { color: #6E7378; }
+  .p.dark .eyebrow b { color: #B7C9BE; }
+
+  .foot { position: absolute; left: 56px; right: 56px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; }
+  .foot .ln { position: absolute; left: 0; right: 0; top: -12px; height: 1px; background: #E4E2DD; }
+  .p.dark .foot .ln { background: #2A2D31; }
+  .pnum { font-size: 8.6px; letter-spacing: .2em; color: #9A9E9F; font-weight: 400; }
+  .pnum i { color: #B23F27; font-style: normal; }
+  .foot span { font-size: 8.6px; letter-spacing: .18em; color: #B4B8BC; text-transform: uppercase; }
+  .p.dark .pnum, .p.dark .foot span { color: #5C6166; }
+
+  /* ---- type ---- */
+  .serif { font-family: "Source Han Serif CN", "思源宋体", "SimSun", serif; }
+  .h1 { font-family: "Source Han Serif CN", "思源宋体", serif; font-weight: 300; font-size: 40px; line-height: 1.28; letter-spacing: .01em; }
+  .h2 { font-family: "Source Han Serif CN", "思源宋体", serif; font-weight: 300; font-size: 27px; line-height: 1.4; }
+  .lead { font-size: 12.4px; line-height: 2.05; color: #4B4F55; font-weight: 300; }
+  .body { font-size: 11.4px; line-height: 1.98; color: #565A60; font-weight: 300; }
+  .tiny { font-size: 9.6px; line-height: 1.85; color: #8A8E93; font-weight: 300; }
+  .cap { font-size: 8.8px; letter-spacing: .1em; color: #9A9E9F; margin-top: 9px; font-weight: 400; }
+  .sub { font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: #1E3A31; font-weight: 500; }
+  .en { font-size: 9px; letter-spacing: .28em; text-transform: uppercase; color: #B4B8BC; font-weight: 400; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill { font-size: 9.4px; letter-spacing: .06em; color: #4B4F55; border: 1px solid #DCDAD5; border-radius: 99px; padding: 5px 13px; font-weight: 300; white-space: nowrap; }
+  .p.dark .pill { border-color: #33373B; color: #A8ADB2; }
+
+  .hr { height: 1px; background: #E4E2DD; }
+  .dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #B23F27; vertical-align: middle; margin-right: 7px; }
+
+  /* ---- media ---- */
+  .img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .fit { object-fit: contain; background: #F4F3EF; }
+  .frame { background: #F1F0EC; overflow: hidden; }
+  .p.dark .frame { background: #1B1E22; }
+
+  .stat-n { font-family: "Source Han Serif CN", serif; font-weight: 300; font-size: 34px; line-height: 1; letter-spacing: -.01em; }
+  .stat-l { font-size: 9.2px; letter-spacing: .06em; color: #8A8E93; margin-top: 9px; }
+
+  /* ---------- cover ---------- */
+  .cover-name { font-family: "Source Han Serif CN", serif; font-weight: 300; font-size: 92px; line-height: 1; letter-spacing: .06em; }
+  .cover-en { font-size: 10.5px; letter-spacing: .62em; color: #6E7378; margin-top: 22px; text-transform: uppercase; }
+  .cover-role { font-size: 12.2px; line-height: 2.1; color: #4B4F55; }
+  .cover-obj { position: absolute; right: 96px; top: 118px; width: 300px; }
+  .cover-obj img { width: 100%; display: block; }
+
+  /* ---------- content grids ---------- */
+  .row { display: grid; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .kicker { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .kicker .n { font-size: 9px; letter-spacing: .16em; color: #B23F27; }
+  .kicker .t { font-size: 9.4px; letter-spacing: .14em; color: #1E3A31; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- ============ 01 COVER ============ -->
+<div class="p" id="p1">
+  <div class="top">
+    <div class="eyebrow"><b>Portfolio</b> &nbsp;— &nbsp;2026</div>
+    <div class="idmark">Graphic &nbsp;·&nbsp; AI-Integrated &nbsp;·&nbsp; Motion</div>
+  </div>
+
+  <div class="cover-obj"><img src="assets/obj/nib.webp" alt=""></div>
+
+  <div style="margin-top:150px; max-width:560px;">
+    <div class="cover-name">汤文琳</div>
+    <div class="cover-en">Tang&nbsp;&nbsp;Wenlin</div>
+    <div style="width:64px; height:1px; background:#B23F27; margin:30px 0 26px;"></div>
+    <div class="cover-role">
+      平面设计 &nbsp;/&nbsp; AI 与商业设计<br>
+      数字媒体艺术 2026 届 &nbsp;·&nbsp; 求职 深圳 / 广州
+    </div>
+  </div>
+
+  <div style="margin-top:auto;">
+    <div class="hr"></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:16px;">
+      <div class="pills">
+        <span class="pill">品牌视觉</span><span class="pill">包装结构</span><span class="pill">IP 形象</span><span class="pill">城市字体</span><span class="pill">影像动效</span>
+      </div>
+      <div class="tiny" style="text-align:right; line-height:1.9;">
+        152-6050-1691<br>tang_wl26@163.com
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 ABOUT ============ -->
+<div class="p" id="p2">
+  <div class="top">
+    <div class="eyebrow"><b>01</b> &nbsp;— &nbsp;About</div>
+    <div class="idmark">Tang Wenlin · 2026</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns: 1.02fr 1fr; gap:64px; margin-top:54px;">
+    <div>
+      <h1 class="h1" style="font-size:34px;">把想法做成<br>能交付的东西</h1>
+      <p class="lead" style="margin-top:26px;">
+        数字媒体艺术 2026 届。做过官方媒体的短视频、跨境电商的店铺内容，
+        也独立完成过两部完整的品牌广告片——从角色设定、分镜、影视美术到成片交付。
+      </p>
+      <p class="lead" style="margin-top:12px; color:#6E7378;">
+        习惯一个人走完「选题 → 视觉 → 成片」这条链；也愿意为一个标志的圆角反复改到能用。
+        我判断作品的标准很朴素：能不能直接交给供应链、能不能上墙、能不能被看见。
+      </p>
+      <div style="margin-top:34px;">
+        <div class="sub" style="margin-bottom:14px;">Keyword</div>
+        <div class="pills">
+          <span class="pill">品牌识别系统</span><span class="pill">包装结构</span><span class="pill">IP 形象与延展</span>
+          <span class="pill">字体与海报</span><span class="pill">影像剪辑</span><span class="pill">AI 辅助创作</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-left:1px solid #E4E2DD; padding-left:56px;">
+      <div class="sub" style="margin-bottom:26px;">At a glance</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; row-gap:38px;">
+        <div><div class="stat-n">06</div><div class="stat-l">个完整项目</div></div>
+        <div><div class="stat-n">200<span style="font-size:20px;">+</span></div><div class="stat-l">个 SKU 上架与迭代</div></div>
+        <div><div class="stat-n">09</div><div class="stat-l">个吉祥字城市提案</div></div>
+        <div><div class="stat-n">02</div><div class="stat-l">部完整品牌广告片</div></div>
+        <div><div class="stat-n">05</div><div class="stat-l">类可独立交付的视觉能力</div></div>
+        <div><div class="stat-n">10<span style="font-size:20px;">%</span></div><div class="stat-l">专业排名</div></div>
+      </div>
+      <div class="hr" style="margin:30px 0 18px;"></div>
+      <div class="tiny">
+        本册除标注「AI 生成 / 虚拟品牌 / 概念提案」的项目外，均为本人独立完成的个人或课程项目；
+        官方渠道内容保留原署名与合作范围。
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; margin-bottom:44px; padding-top:24px; border-top:1px solid #E4E2DD; display:grid; grid-template-columns:repeat(3,1fr); gap:44px;">
+    <div class="tiny"><span style="display:block; color:#1E3A31; margin-bottom:8px; letter-spacing:.1em;">从零起一个品牌</span>命名之外的部分——字标、识别规范、包装结构、门店与物料，一路做完再交。</div>
+    <div class="tiny"><span style="display:block; color:#1E3A31; margin-bottom:8px; letter-spacing:.1em;">接现成的系统</span>沿用既有规范做延展与新物料，先读懂原来的规则，再往里加东西。</div>
+    <div class="tiny"><span style="display:block; color:#1E3A31; margin-bottom:8px; letter-spacing:.1em;">一个人走完整条链</span>洞察 → 草图 → 草模 → 交付，中间不需要等人接力。</div>
+  </div>
+</div>
+
+<!-- ============ 03 CONTENTS ============ -->
+<div class="p alt" id="p3">
+  <div class="top">
+    <div class="eyebrow"><b>02</b> &nbsp;— &nbsp;Contents</div>
+    <div class="idmark">六件作品 &nbsp;/&nbsp; 五种能力</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 64px; margin-top:70px;">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">01</span><span style="font-size:13px; color:#14161A;">关于 · 我怎么工作</span></div>
+        <div class="tiny">02</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">02</span><span class="serif" style="font-size:17px;">半亩茶</span> <span class="tiny" style="margin-left:8px;">品牌视觉 / 包装 / 门店</span></div>
+        <div class="tiny">04 — 05</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">03</span><span class="serif" style="font-size:17px;">一城九福</span> <span class="tiny" style="margin-left:8px;">城市字体 / 文旅提案</span></div>
+        <div class="tiny">06 — 07</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">04</span><span class="serif" style="font-size:17px;">阿绒 A RONG</span> <span class="tiny" style="margin-left:8px;">IP 形象 / 商品化提案</span></div>
+        <div class="tiny">08</div>
+      </div>
+    </div>
+
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">05</span><span class="serif" style="font-size:17px;">NOVA</span> <span class="tiny" style="margin-left:8px;">美容仪品牌 / 包装结构</span></div>
+        <div class="tiny">09 — 10</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">06</span><span class="serif" style="font-size:17px;">影像</span> <span class="tiny" style="margin-left:8px;">打工人 / 森林治愈</span></div>
+        <div class="tiny">11</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">07</span><span style="font-size:13px;">官方内容 · 真实数据</span></div>
+        <div class="tiny">12</div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; padding:20px 0 12px; border-bottom:1px solid #DCDAD5;">
+        <div><span class="en" style="margin-right:16px;">08</span><span style="font-size:13px;">经历 · 工具 · 能力</span></div>
+        <div class="tiny">13</div>
+      </div>
+
+      <div style="margin-top:40px; padding-top:22px; border-top:1px solid #DCDAD5;">
+        <div class="sub" style="margin-bottom:14px;">Time-boxed &nbsp;·&nbsp; 只看三页也行</div>
+        <div class="pills">
+          <span class="pill">04 &nbsp;半亩茶 · 完整品牌</span><span class="pill">09 &nbsp;NOVA · 包装结构</span><span class="pill">13 &nbsp;经历 · 工具清单</span>
+        </div>
+        <div class="tiny" style="margin-top:16px; line-height:1.9;">时间只够一眼：看这三个就够了，其余按需翻。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; display:flex; gap:80px; align-items:flex-end;">
+    <div style="max-width:520px;">
+      <div class="sub" style="margin-bottom:12px;">How to read</div>
+      <div class="tiny" style="line-height:2;">
+        招聘方平均用三分钟看一份作品集。所以这一册先按能力分类，每个项目左页给判断与交付，
+        右页给证据：识别规范、包装结构、场景与样机。想看完整过程，可在网站里逐页展开。
+      </div>
+    </div>
+    <div class="tiny" style="line-height:2;">tanwenling0811-24.github.io</div>
+  </div>
+</div>
+
+<!-- ============ 04 半亩茶 A ============ -->
+<div class="p" id="p4">
+  <div class="top">
+    <div class="eyebrow"><b>03</b> &nbsp;— &nbsp;Brand Visual &nbsp;·&nbsp; 半亩茶 Banmu Tea</div>
+    <div class="idmark">AI 生成虚拟品牌 · 非商业委托</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:330px 1fr; gap:52px; margin-top:40px;">
+    <div>
+      <div class="kicker"><span class="n">01</span><span class="t">Brand Identity</span></div>
+      <h2 class="h2" style="margin:6px 0 22px;">山涧寻茶<br>半亩清香</h2>
+      <p class="body">
+        以清晨山涧茶园为意象的茶品牌视觉识别系统。从字标与基础规范，到包装、空间与传播物料，
+        展示一套完整而克制的东方茶品牌视觉语言。
+      </p>
+      <div class="hr" style="margin:24px 0 18px;"></div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">定位</b><br>
+        面向龙井绿茶。扁平嫩芽、豆香清鲜为本味；不做浓烈堆砌，保留茶的本色与留白。
+      </div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">视觉语言</b><br>
+        深苔绿、墨、茶褐、米纸与朱砂构成基调；戴斗笠、捧茶盏的小雀徽记与字标组合为主标识。
+      </div>
+      <div class="tiny">
+        <b style="color:#14161A; font-weight:500;">交付</b><br>
+        品牌手册（标识 / 色板 / 字体 / 制图 / 组合）、包装与物料、门店空间与茶文化视觉。
+      </div>
+    </div>
+
+    <div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+        <div>
+          <div class="frame" style="height:420px;"><img class="img" src="assets/img/banmu-02-kv-hills.webp" alt="半亩茶主视觉：层叠茶山与薄雾"></div>
+          <div class="cap">主视觉 · 茶山、薄雾与暖阳</div>
+        </div>
+        <div>
+          <div class="frame" style="height:420px;"><img class="img" src="assets/img/banmu-03-kv-sign.webp" alt="半亩茶招牌主视觉"></div>
+          <div class="cap">主视觉 · 字标与徽记组合</div>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:20px;">
+        <div><div class="frame" style="height:150px;"><img class="img fit" src="assets/img/banmu-01-cover.webp" alt="品牌手册封面"></div><div class="cap">品牌手册 · 封面</div></div>
+        <div><div class="frame" style="height:150px;"><img class="img fit" src="assets/img/banmu-05-ip.webp" alt="IP 设定：小雀三视图与表情"></div><div class="cap">IP 设定 · 小雀三视图与表情</div></div>
+        <div><div class="frame" style="height:150px;"><img class="img" src="assets/img/banmu-12-gift.webp" alt="礼盒与茶礼包装"></div><div class="cap">茶礼 · 礼盒与包装</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>04</i> — 14</div><span>Banmu Tea</span></div>
+</div>
+
+<!-- ============ 05 半亩茶 B ============ -->
+<div class="p alt" id="p5">
+  <div class="top">
+    <div class="eyebrow"><b>03</b> &nbsp;— &nbsp;Brand Visual &nbsp;·&nbsp; 半亩茶</div>
+    <div class="idmark">识别规范 / 包装 / 门店</div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px;">
+    <h2 class="h2">让标志在任何底色上都成立</h2>
+    <div class="tiny" style="max-width:360px; text-align:right;">
+      字标制图与安全间距、反白与明度适配、字体层级——用可执行的规范锁定一致性，再落到包装与门店。
+    </div>
+  </div>
+
+  <div class="g4" style="margin-top:30px;">
+    <div>
+      <div class="frame" style="height:352px;"><img class="img fit" src="assets/img/banmu-06-grid.webp" alt="字标制图与标准色"></div>
+      <div class="cap">标准制图 · 网格、徽章与标准色</div>
+    </div>
+    <div>
+      <div class="frame" style="height:352px;"><img class="img fit" src="assets/img/banmu-08-type.webp" alt="字体家族与字号层级"></div>
+      <div class="cap">标准字体 · 字体家族与层级</div>
+    </div>
+    <div>
+      <div class="frame" style="height:352px;"><img class="img fit" src="assets/img/banmu-14-mockups.webp" alt="应用样机：手提袋、纸杯、茶瓶与茶器"></div>
+      <div class="cap">应用样机 · 手提袋 / 纸杯 / 茶瓶 / 茶器</div>
+    </div>
+    <div>
+      <div class="frame" style="height:352px;"><img class="img fit" src="assets/img/banmu-13-space.webp" alt="门店空间：街角店招与室内茶席"></div>
+      <div class="cap">门店空间 · 街角店招与室内茶席</div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; margin-bottom:34px; display:grid; grid-template-columns:repeat(3,1fr); gap:30px;">
+    <div class="tiny"><b style="color:#14161A; font-weight:500;">规范</b><br>安全区、最小尺寸与禁用示例，三种底色都可读。</div>
+    <div class="tiny"><b style="color:#14161A; font-weight:500;">物料</b><br>纸杯、冷泡瓶、陶杯碟、纸袋，逐件敲定材质与工艺。</div>
+    <div class="tiny"><b style="color:#14161A; font-weight:500;">空间</b><br>南方院落店招与木质茶席，暖光洗墙。</div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>05</i> — 14</div><span>Banmu Tea</span></div>
+</div>
+
+<!-- ============ 06 一城九福 A ============ -->
+<div class="p" id="p6">
+  <div class="top">
+    <div class="eyebrow"><b>04</b> &nbsp;— &nbsp;City Identity &nbsp;·&nbsp; 一城九福</div>
+    <div class="idmark">个人城市品牌提案 · 非商业委托</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:330px 1fr; gap:52px; margin-top:40px;">
+    <div>
+      <div class="kicker"><span class="n">02</span><span class="t">Type &amp; Campaign</span></div>
+      <h2 class="h2" style="margin:6px 0 22px;">一城九福<br>马上到厦门</h2>
+      <p class="body">
+        面向厦门春节文旅的完整提案：把九个吉祥字与九个地标对应，配上策略、色彩与网格规范，
+        再延展到灯箱、文创、片头三种落地场景。字既是海报，也是路标、印章和伴手礼。
+      </p>
+      <div class="hr" style="margin:22px 0 18px;"></div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">为什么是单字</b><br>
+        单字识别成本最低、不需要翻译；九个刚好铺满一面墙、一列灯箱、一张九宫格。只需换地名与一句注解，其余全部锁定。
+      </div>
+      <div class="tiny">
+        <b style="color:#14161A; font-weight:500;">交付</b><br>
+        一页策略（目标 / 洞察 / 定位 / 创意 / 机制 / 衡量）、九字字形、色彩与网格规范、三种场景延展。
+      </div>
+    </div>
+
+    <div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+        <div class="frame" style="height:224px;"><img class="img" src="assets/img/xm-cover.webp" alt="一城九福提案封面"></div>
+        <div class="frame" style="height:224px;"><img class="img" src="assets/img/xm-strategy.webp" alt="一页策略"></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px;">
+        <div class="frame" style="height:224px;"><img class="img" src="assets/img/xm-colour.webp" alt="色彩与网格规范"></div>
+        <div class="frame" style="height:224px;"><img class="img" src="assets/img/xm-mock-1.webp" alt="灯箱延展"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; margin-bottom:32px; display:flex; align-items:baseline; gap:64px; border-top:1px solid #E4E2DD; padding-top:20px;">
+    <div><span class="serif" style="font-size:30px; font-weight:300;">09</span><span class="tiny" style="margin-left:10px;">个吉祥字</span></div>
+    <div><span class="serif" style="font-size:30px; font-weight:300;">09</span><span class="tiny" style="margin-left:10px;">个地标点位</span></div>
+    <div><span class="serif" style="font-size:30px; font-weight:300;">03</span><span class="tiny" style="margin-left:10px;">种落地场景</span></div>
+    <div style="margin-left:auto;" class="tiny">灯箱 / 文创 / 片头</div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>06</i> — 14</div><span>One City, Nine Blessings</span></div>
+</div>
+
+<!-- ============ 07 一城九福 B ============ -->
+<div class="p alt" id="p7">
+  <div class="top">
+    <div class="eyebrow"><b>04</b> &nbsp;— &nbsp;City Identity &nbsp;·&nbsp; 一城九福</div>
+    <div class="idmark">九字九景 / 三种落地</div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px;">
+    <h2 class="h2">一个字＝一张海报＝一个点位＝一枚章</h2>
+    <div class="tiny" style="max-width:340px; text-align:right;">延展① 灯箱 · 一条街的九个字 &nbsp;/&nbsp; 延展② 文创 · 把窗带走 &nbsp;/&nbsp; 延展③ 片头 · 三秒落一个字</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:30px;">
+    <div><div class="frame" style="height:258px;"><img class="img" src="assets/img/xm-char-fu.webp" alt="福 · 沙坡尾"></div><div class="cap">福 · 沙坡尾</div></div>
+    <div><div class="frame" style="height:258px;"><img class="img" src="assets/img/xm-char-lu.webp" alt="禄 · 鼓浪屿"></div><div class="cap">禄 · 鼓浪屿</div></div>
+    <div><div class="frame" style="height:258px;"><img class="img" src="assets/img/xm-char-cai.webp" alt="财 · 思明"></div><div class="cap">财 · 思明</div></div>
+    <div><div class="frame" style="height:258px;"><img class="img" src="assets/img/xm-char-shun.webp" alt="顺 · 思明"></div><div class="cap">顺 · 思明</div></div>
+    <div><div class="frame" style="height:258px;"><img class="img" src="assets/img/xm-char-jun.webp" alt="骏 · 朝天宫"></div><div class="cap">骏 · 朝天宫</div></div>
+  </div>
+
+  <div class="g3" style="margin-top:22px;">
+    <div><div class="frame" style="height:186px;"><img class="img" src="assets/img/xm-mock-2.webp" alt="文创延展：把窗带走"></div><div class="cap">文创延展 · 灯笼 / 窗格 / 伴手礼</div></div>
+    <div><div class="frame" style="height:186px;"><img class="img" src="assets/img/xm-mock-3.webp" alt="片头与社交界面"></div><div class="cap">传播 · 片头三秒落字、社交界面</div></div>
+    <div><div class="frame" style="height:186px;"><img class="img fit" src="assets/img/xm-grid.webp" alt="网格规范"></div><div class="cap">规范 · 竖版比例与安全区</div></div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>07</i> — 14</div><span>One City, Nine Blessings</span></div>
+</div>
+
+<!-- ============ 08 阿绒 ============ -->
+<div class="p" id="p8">
+  <div class="top">
+    <div class="eyebrow"><b>05</b> &nbsp;— &nbsp;Character IP &nbsp;·&nbsp; 阿绒 A RONG</div>
+    <div class="idmark">个人项目 · 概念提案，未量产</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:330px 1fr; gap:52px; margin-top:40px;">
+    <div>
+      <div class="kicker"><span class="n">03</span><span class="t">IP &amp; Merchandise</span></div>
+      <h2 class="h2" style="margin:6px 0 22px;">绒云有信<br>羊年信使</h2>
+      <p class="body">
+        以橘灰虎斑小猫为原型的羊年信使：深棕羊角兜帽、朱红短褂、鎏金铃铛。
+        从主视觉与品牌识别出发，延伸到商品包装与传播销售场景。
+      </p>
+      <div class="hr" style="margin:22px 0 18px;"></div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">核心符号</b><br>
+        「铃响之处，来年有好事临门」——把羊角、虎斑、绒感与新春服饰组织成完整角色。
+      </div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">角色档案</b><br>
+        阿绒（乳名绒团），橘灰虎斑小猫，羊年信使。爱串门，不太会安慰人，但愿意多停一会儿。
+      </div>
+      <div class="tiny">
+        <b style="color:#14161A; font-weight:500;">系统</b><br>
+        三视图与六色配色锁定形象；九种表情、五种动作扩展日常情绪与传播场景。
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.28fr 1fr; gap:18px;">
+      <div>
+        <div class="frame" style="height:592px;"><img class="img fit" src="assets/img/arong-proposal.webp" alt="阿绒商品化提案板"></div>
+        <div class="cap">商品化提案板 · 主视觉 / 识别 / 商品 / 场景</div>
+      </div>
+      <div>
+        <div class="frame" style="height:592px;"><img class="img fit" src="assets/img/arong-basic.webp" alt="阿绒基础设定：三视图、配色、表情"></div>
+        <div class="cap">基础设定 · 三视图 / 配色 / 表情与动作</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>08</i> — 14</div><span>A Rong</span></div>
+</div>
+
+<!-- ============ 09 NOVA A ============ -->
+<div class="p alt" id="p9">
+  <div class="top">
+    <div class="eyebrow"><b>06</b> &nbsp;— &nbsp;Brand System &nbsp;·&nbsp; NOVA</div>
+    <div class="idmark">虚拟品牌设计 · 非商业委托</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:330px 1fr; gap:52px; margin-top:40px;">
+    <div>
+      <div class="kicker"><span class="n">04</span><span class="t">Positioning &amp; Identity</span></div>
+      <h2 class="h2" style="margin:6px 0 22px;">在临床器械<br>与护肤品之间</h2>
+      <p class="body">
+        面向家用美容仪的虚拟品牌视觉系统。以「开口环」为核心符号，用暖白、石墨、医疗绿与浅砂，
+        在专业与日常之间建立一个不冷的位置。
+      </p>
+      <div class="hr" style="margin:22px 0 18px;"></div>
+      <div class="tiny" style="margin-bottom:14px;">
+        <b style="color:#14161A; font-weight:500;">定位</b><br>
+        用四象限把竞品摊开：左临床 / 右日常，上情绪 / 下功能——NOVA 落在右上方，专业但不冰冷。
+      </div>
+      <div class="tiny">
+        <b style="color:#14161A; font-weight:500;">符号</b><br>
+        「开口环」像开启的光圈，也像一个未闭合的圆；四色构成克制的比例，让专业感保留温度。
+      </div>
+    </div>
+
+    <div>
+      <div class="frame" style="height:404px;"><img class="img" src="assets/img/nova-02-positioning.webp" alt="NOVA 品牌定位四象限"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px;">
+        <div>
+          <div class="frame" style="height:200px;"><img class="img" src="assets/img/nova-03-logo.webp" alt="NOVA 标志三版"></div>
+          <div class="cap">标志 · 主版 / 竖版 / 图标</div>
+        </div>
+        <div>
+          <div class="frame" style="height:200px;"><img class="img" src="assets/img/nova-04-colour.webp" alt="NOVA 色彩系统"></div>
+          <div class="cap">色彩 · 暖白 / 石墨 / 医疗绿 / 浅砂</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>09</i> — 14</div><span>Nova</span></div>
+</div>
+
+<!-- ============ 10 NOVA B ============ -->
+<div class="p" id="p10">
+  <div class="top">
+    <div class="eyebrow"><b>06</b> &nbsp;— &nbsp;Brand System &nbsp;·&nbsp; NOVA</div>
+    <div class="idmark">包装结构 / 系列与货架</div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px;">
+    <h2 class="h2">一条色带，三个型号</h2>
+    <div class="tiny" style="max-width:380px; text-align:right;">
+      三个 SKU 共用一套结构、一张切割图与 18mm 内壁丝印色带，以浅砂、医疗绿、石墨区分型号；最后回到货架检验识别。
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:648px 1fr; gap:44px; margin-top:26px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px 18px;">
+      <div><div class="frame" style="height:230px;"><img class="img" src="assets/img/nova-08-packaging.webp" alt="包装主视觉"></div><div class="cap">包装主视觉 · 把光装进哑光盒子</div></div>
+      <div><div class="frame" style="height:230px;"><img class="img" src="assets/img/nova-10-dieline.webp" alt="结构展开与切割参数"></div><div class="cap">结构展开 · 天地盖与切割参数</div></div>
+      <div><div class="frame" style="height:230px;"><img class="img" src="assets/img/nova-13-series.webp" alt="系列规范：一条内壁色带"></div><div class="cap">系列规范 · 18mm 内壁色带</div></div>
+      <div><div class="frame" style="height:230px;"><img class="img" src="assets/img/nova-14-retail.webp" alt="货架陈列场景"></div><div class="cap">货架场景 · 陈列与量产参数</div></div>
+    </div>
+
+    <div style="padding-top:2px;">
+      <div class="sub" style="margin-bottom:20px;">What I decided</div>
+      <div class="tiny" style="padding-bottom:16px; border-bottom:1px solid #E4E2DD;">
+        <b style="color:#14161A; font-weight:500;">材质判断</b><br>
+        哑光纸 / 亮面覆膜 / 磨砂亚克力三种方案对比，最终选磨砂亚克力：透光不透影。
+      </div>
+      <div class="tiny" style="padding:16px 0; border-bottom:1px solid #E4E2DD;">
+        <b style="color:#14161A; font-weight:500;">板面层级</b><br>
+        正面品牌层、顶面识别层、背面参数层；AG 砂面、内壁丝印、热弯与火抛光。
+      </div>
+      <div class="tiny" style="padding:16px 0;">
+        <b style="color:#14161A; font-weight:500;">可执行性</b><br>
+        盒型尺寸、激光切割与压痕参数齐备，结构图可直接交供应链打样。
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>10</i> — 14</div><span>Nova</span></div>
+</div>
+
+<!-- ============ 11 影像 ============ -->
+<div class="p alt" id="p11">
+  <div class="top">
+    <div class="eyebrow"><b>07</b> &nbsp;— &nbsp;Motion &nbsp;·&nbsp; 泡泡玛特两支品牌片</div>
+    <div class="idmark">课程项目 · 独立完成</div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px;">
+    <h2 class="h2">三十秒里，走完一条情绪线</h2>
+    <div class="tiny" style="max-width:400px; text-align:right;">
+      角色设定 → 场景设计 → 分镜脚本 → 影视美术 → AE / PR 合成。同一 IP 体系，两种情绪方向。
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:30px;">
+    <div>
+      <div class="frame" style="height:300px;"><img class="img" src="assets/img/dgr-scene1.webp" alt="打工人：冷蓝办公场景"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <div class="cap" style="margin-top:0;">打工人 · 冷蓝 → 暖黄的情绪反转</div><div class="cap" style="margin-top:0;">30 秒 / 4:3</div>
+      </div>
+    </div>
+    <div>
+      <div class="frame" style="height:300px;"><img class="img" src="assets/img/forest-scene1.webp" alt="森林治愈：暖绿森林场景"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:10px;">
+        <div class="cap" style="margin-top:0;">森林治愈 · 手绘场景与环境音铺底</div><div class="cap" style="margin-top:0;">30 秒 / 4:3</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:22px;">
+    <div><div class="frame" style="height:148px;"><img class="img" src="assets/img/dgr-char.webp" alt="角色设定"></div><div class="cap">打工人 · 角色设定</div></div>
+    <div><div class="frame" style="height:148px;"><img class="img" src="assets/img/dgr-board1.webp" alt="分镜脚本"></div><div class="cap">打工人 · 分镜脚本</div></div>
+    <div><div class="frame" style="height:148px;"><img class="img" src="assets/img/forest-char.webp" alt="角色设定"></div><div class="cap">森林治愈 · 角色设定</div></div>
+    <div><div class="frame" style="height:148px;"><img class="img" src="assets/img/forest-board1.webp" alt="分镜脚本"></div><div class="cap">森林治愈 · 分镜脚本</div></div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>11</i> — 14</div><span>Motion</span></div>
+</div>
+
+<!-- ============ 12 官方内容 ============ -->
+<div class="p" id="p12">
+  <div class="top">
+    <div class="eyebrow"><b>08</b> &nbsp;— &nbsp;Published &nbsp;·&nbsp; 厦门广播电视集团 官方视频号</div>
+    <div class="idmark">真实数据 · 2026.11 截图</div>
+  </div>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:34px;">
+    <h2 class="h2">四条内容，跑过真实的算法</h2>
+    <div class="tiny" style="max-width:400px; text-align:right;">以下四条由我参与采编与制作，署名见原帖文案；数据为平台前台展示值。</div>
+  </div>
+
+  <div class="g4" style="margin-top:28px;">
+    <div>
+      <div class="frame" style="height:380px;"><img class="img fit" src="assets/img/press-1.webp" alt="秀马宇宙音乐生活节"></div>
+      <div style="margin-top:10px; font-size:10.6px; color:#14161A;">01 &nbsp;秀马宇宙音乐生活节 · 黄子弘凡祝福</div>
+      <div class="tiny" style="margin-top:4px;">实习生 · 与编辑联合署名</div>
+      <div class="tiny" style="margin-top:8px; color:#1E3A31;">481 赞 · 158 转发 · 362 收藏 · 35 评论</div>
+    </div>
+    <div>
+      <div class="frame" style="height:380px;"><img class="img fit" src="assets/img/press-2.webp" alt="纵使曾是枯木 亦能逢春再发"></div>
+      <div style="margin-top:10px; font-size:10.6px; color:#14161A;">02 &nbsp;纵使曾是枯木，亦能逢春再发</div>
+      <div class="tiny" style="margin-top:4px;">编辑 / 实习生</div>
+      <div class="tiny" style="margin-top:8px; color:#1E3A31;">72 赞 · 51 转发 · 58 收藏 · 18 评论</div>
+    </div>
+    <div>
+      <div class="frame" style="height:380px;"><img class="img fit" src="assets/img/press-3.webp" alt="林夏薇重返厦门双十中学"></div>
+      <div style="margin-top:10px; font-size:10.6px; color:#14161A;">03 &nbsp;「青春无价」林夏薇重返双十中学</div>
+      <div class="tiny" style="margin-top:4px;">实习生 · 与摄像联合署名</div>
+      <div class="tiny" style="margin-top:8px; color:#1E3A31;">1.4K 赞 · 2K 转发 · 1K 收藏 · 96 评论</div>
+    </div>
+    <div>
+      <div class="frame" style="height:380px;"><img class="img fit" src="assets/img/press-4.webp" alt="厦门有约 马年幸运签"></div>
+      <div style="margin-top:10px; font-size:10.6px; color:#14161A;">04 &nbsp;厦门有约 · 马年幸运签</div>
+      <div class="tiny" style="margin-top:4px;">编辑 / 实习生 · 视觉与文案</div>
+      <div class="tiny" style="margin-top:8px; color:#1E3A31;">244 赞 · 1.3K 转发 · 270 收藏 · 31 评论</div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; margin-bottom:36px;" class="tiny">
+    在官方账号体系里工作，学会的第一件事是：封面要在 0.5 秒内说清这条片子给谁看；第二件事是：按审核规范改到能发，而不是改到自己满意。
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>12</i> — 14</div><span>Published</span></div>
+</div>
+
+<!-- ============ 13 经历 ============ -->
+<div class="p alt" id="p13">
+  <div class="top">
+    <div class="eyebrow"><b>09</b> &nbsp;— &nbsp;Resume</div>
+    <div class="idmark">经历 · 工具 · 能力</div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 70px; margin-top:44px;">
+    <div>
+      <div class="sub" style="margin-bottom:20px;">Experience</div>
+
+      <div style="display:grid; grid-template-columns:78px 1fr; gap:14px; margin-bottom:24px;">
+        <div class="tiny" style="letter-spacing:.06em;">2026.06<br>— 09</div>
+        <div>
+          <div style="font-size:11.6px; color:#14161A;">中南万象 · 跨境电商运营助理</div>
+          <div class="tiny" style="margin-top:5px;">TikTok Shop 泰国站家具类目：维护 200+ SKU 的上架、卖点、素材与迭代；对着后台数据反向调内容方向。</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:78px 1fr; gap:14px; margin-bottom:24px;">
+        <div class="tiny" style="letter-spacing:.06em;">2025.08<br>— 12</div>
+        <div>
+          <div style="font-size:11.6px; color:#14161A;">厦门广播电视集团 · 视频剪辑 &amp; 美工</div>
+          <div class="tiny" style="margin-top:5px;">官方视频号与宣传物料：选题配合、剪辑调色、封面与图文排版，按审核规范出片。</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:78px 1fr; gap:14px; margin-bottom:24px;">
+        <div class="tiny" style="letter-spacing:.06em;">2025.03<br>— 04</div>
+        <div>
+          <div style="font-size:11.6px; color:#14161A;">校园官方账号运营 · 小红书 / 抖音</div>
+          <div class="tiny" style="margin-top:5px;">选题、图文、数据复盘、达人对接。</div>
+        </div>
+      </div>
+
+      <div class="hr" style="margin:4px 0 20px;"></div>
+      <div class="sub" style="margin-bottom:16px;">Education</div>
+      <div style="display:grid; grid-template-columns:78px 1fr; gap:14px;">
+        <div class="tiny">2026 届</div>
+        <div>
+          <div style="font-size:11.6px; color:#14161A;">南昌大学科学技术学院 · 数字媒体艺术</div>
+          <div class="tiny" style="margin-top:5px;">本科 · 专业排名前 10%</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sub" style="margin-bottom:18px;">Tools</div>
+      <div class="pills" style="margin-bottom:30px;">
+        <span class="pill">Photoshop</span><span class="pill">Illustrator</span><span class="pill">InDesign</span>
+        <span class="pill">Premiere</span><span class="pill">After Effects</span><span class="pill">剪映</span>
+        <span class="pill">C4D</span><span class="pill">Figma</span><span class="pill">Midjourney / Seedream</span>
+      </div>
+
+      <div class="sub" style="margin-bottom:18px;">Capability</div>
+
+      <div style="display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px solid #DCDAD5;">
+        <div class="tiny" style="color:#1E3A31;">品牌视觉</div>
+        <div class="tiny">标志与制图、色彩与字体层级、规范与禁用示例，交付可直接交给供应链的文件。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px solid #DCDAD5;">
+        <div class="tiny" style="color:#1E3A31;">包装结构</div>
+        <div class="tiny">盒型选择、切割与压痕参数、材质与工艺判断，能画能打样对接。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px solid #DCDAD5;">
+        <div class="tiny" style="color:#1E3A31;">IP 与延展</div>
+        <div class="tiny">三视图、表情与动作、周边物料，把角色做成可复用的系统。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-top:1px solid #DCDAD5; border-bottom:1px solid #DCDAD5;">
+        <div class="tiny" style="color:#1E3A31;">影像与动效</div>
+        <div class="tiny">设定 → 分镜 → 拍摄 / 合成 → 剪辑调色，一个人走完整条链。</div>
+      </div>
+      <div style="display:grid; grid-template-columns:96px 1fr; gap:12px; padding:12px 0; border-bottom:1px solid #DCDAD5;">
+        <div class="tiny" style="color:#1E3A31;">AI 工作流</div>
+        <div class="tiny">用生成模型做概念发散与场景预演，再用设计规范把结果收回到可控范围。</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto; margin-bottom:40px; padding-top:24px; border-top:1px solid #DCDAD5; display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:start;">
+    <div class="serif" style="font-size:21px; line-height:1.75; font-weight:300;">
+      先想清楚「给谁看、要什么反应」，<br>再动手做视觉。
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px 26px;">
+      <div class="tiny"><span style="color:#B23F27;">01</span> &nbsp;洞察<br>用户行为与竞品摊开，先定痛点与判断标准。</div>
+      <div class="tiny"><span style="color:#B23F27;">02</span> &nbsp;发散<br>手绘草图先跑十个方向，再收窄到两个。</div>
+      <div class="tiny"><span style="color:#B23F27;">03</span> &nbsp;迭代<br>草模与样机来回推，细节按实际尺寸校。</div>
+      <div class="tiny"><span style="color:#B23F27;">04</span> &nbsp;落地<br>输出可直接印刷、打样、上墙的文件。</div>
+    </div>
+  </div>
+
+  <div class="foot"><div class="ln"></div><div class="pnum"><i>13</i> — 14</div><span>Resume</span></div>
+</div>
+
+<!-- ============ 14 结尾 ============ -->
+<div class="p dark" id="p14">
+  <div class="top">
+    <div class="eyebrow"><b>Contact</b></div>
+    <div class="idmark">Tang Wenlin · 2026</div>
+  </div>
+
+  <div style="margin-top:120px; max-width:760px;">
+    <div class="serif" style="font-size:52px; font-weight:300; line-height:1.34; letter-spacing:.01em;">
+      想看看我能为<br>你的团队做什么？
+    </div>
+    <div style="width:64px; height:1px; background:#B23F27; margin:36px 0 30px;"></div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:26px; max-width:760px;">
+      <div><div style="font-size:8.6px; letter-spacing:.18em; color:#6E7378;">PHONE</div><div style="font-size:12px; margin-top:8px;">152-6050-1691</div></div>
+      <div><div style="font-size:8.6px; letter-spacing:.18em; color:#6E7378;">MAIL</div><div style="font-size:12px; margin-top:8px;">tang_wl26@163.com</div></div>
+      <div><div style="font-size:8.6px; letter-spacing:.18em; color:#6E7378;">CITY</div><div style="font-size:12px; margin-top:8px;">深圳 / 广州</div></div>
+      <div><div style="font-size:8.6px; letter-spacing:.18em; color:#6E7378;">ROLE</div><div style="font-size:12px; margin-top:8px;">平面设计 · AI 与商业设计</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid #2A2D31;">
+      <div class="tiny" style="color:#8A8F94; letter-spacing:.16em;">线上版 · 带动效与做图过程</div>
+      <div class="serif" style="font-size:20px; color:#EFEDE7;">tanwenling0811-24.github.io</div>
+    </div>
+    <div style="height:1px; background:#2A2D31;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:18px;">
+      <div class="tiny" style="max-width:560px; color:#6E7378;">
+        半亩茶、NOVA 为 AI 生成的虚拟品牌设计，非真实商业委托，包装与门店均为概念呈现；
+        一城九福为个人城市品牌提案，非政府或商业委托；景田水宝与泡泡玛特短片为课程项目。
+      </div>
+      <div class="tiny" style="color:#6E7378; text-align:right;">汤文琳 · 作品集 2026<br>14 页 · A4 横向</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
