@@ -87,6 +87,61 @@
 .note-pop.on{opacity:1; transform:none}
 .note-pop b{color:var(--accent); font-family:var(--mono); font-size:9px; letter-spacing:.14em; display:block; margin-bottom:5px; font-weight:400; text-transform:uppercase}
 
+/* ---------- 6. 灯箱：暗黑极简 + 缩略图带 + 进度 ---------- */
+.lb{background:radial-gradient(ellipse at 50% 38%,rgba(24,27,31,.97),rgba(4,5,6,.995))}
+.lb.on{display:flex}
+.lb figure{padding-bottom:66px}
+.lb img{max-height:66vh; border-radius:3px; border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 34px 100px rgba(0,0,0,.8)}
+.lb figcaption{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; color:var(--tx-2); max-width:70ch}
+.lb-count{position:absolute; left:50%; top:20px; transform:translateX(-50%);
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.24em; color:var(--tx-3)}
+.lb-bar{position:absolute; left:0; right:0; top:0; height:2px; background:rgba(255,255,255,.07); z-index:2}
+.lb-bar i{display:block; height:100%; width:0; background:var(--accent); transition:width .5s cubic-bezier(.16,.84,.24,1)}
+.lb-strip{position:absolute; left:0; right:0; bottom:0; z-index:3; display:flex; gap:6px;
+  padding:12px clamp(12px,3vw,40px); overflow-x:auto; scrollbar-width:none;
+  background:linear-gradient(0deg,rgba(4,5,6,.94),rgba(4,5,6,.55) 60%,transparent)}
+.lb-strip::-webkit-scrollbar{display:none}
+.lb-thumb{flex:none; height:56px; padding:0; border:1px solid rgba(255,255,255,.13); background:none;
+  opacity:.42; transition:opacity .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease); cursor:pointer}
+.lb-thumb img{height:100%; width:auto; display:block; border:0; border-radius:0; box-shadow:none; max-height:none}
+.lb-thumb:hover{opacity:.8}
+.lb-thumb.on{opacity:1; border-color:var(--accent); transform:translateY(-3px)}
+.lb-hint{position:absolute; right:clamp(12px,3vw,40px); bottom:82px; z-index:3;
+  font-family:var(--mono); font-size:9.8px; letter-spacing:.1em; color:var(--tx-3)}
+.lb-hint kbd{font-family:var(--mono); font-size:9.5px; border:1px solid rgba(255,255,255,.18);
+  border-radius:3px; padding:1px 5px; margin:0 2px; color:var(--tx-2)}
+.lb .lb-btn{width:44px; height:44px; border-color:rgba(255,255,255,.16); background:rgba(255,255,255,.04)}
+.lb .lb-btn:hover{border-color:var(--accent); background:rgba(255,255,255,.1)}
+
+@media (max-width:820px){
+  .lb img{max-height:58vh}
+  .lb-thumb{height:44px}
+  .lb-hint{display:none}
+  .lb figure{padding-bottom:56px}
+}
+
+/* ---------- 7. Uiverse 流光文字按钮 ---------- */
+/* From Uiverse.io by neerajbaniwal - https://uiverse.io/neerajbaniwal/hungry-mule-59
+   MIT License, Copyright (c) neerajbaniwal (Neeraj) */
+.tw-shine{
+  position:relative; display:inline-block; padding:12px 30px;
+  font-weight:600; font-size:15px; letter-spacing:.04em; line-height:1.2;
+  white-space:nowrap; text-decoration:none;
+  background-image:linear-gradient(to right,#8b8f96 0,#ffffff 10%,#7d828a 20%);
+  background-size:200px 100%; background-position:0 0; background-repeat:repeat-x;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+  animation:tw-shine 3s linear infinite;
+  -webkit-text-size-adjust:none;
+}
+.tw-shine::after{content:""; position:absolute; left:12px; right:12px; bottom:6px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent); opacity:.6}
+.tw-shine:hover{animation-duration:1.4s}
+@keyframes tw-shine{0%{background-position:0 0}60%{background-position:180px 0}100%{background-position:180px 0}}
+@media (prefers-reduced-motion:reduce){
+  .tw-shine{animation:none; -webkit-text-fill-color:#fff; color:#fff}
+}
 @media (max-width:820px){
   .media-badge{opacity:1; transform:none}
   .film-media::after{display:none}
@@ -97,3 +152,5 @@
   .px span{width:6px; height:6px}
   .contents-script span{font-size:28px}
 }
+.contact-shine{margin-top:22px; display:flex; justify-content:flex-start}
+@media (max-width:820px){ .contact-shine{justify-content:center} .tw-shine{font-size:14px} }

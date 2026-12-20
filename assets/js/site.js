@@ -339,10 +339,54 @@
   /* ---------------- lightbox ---------------- */
   var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
   var gal = [], gi = 0, lastFocus = null;
+  var lbStrip = null, lbCount = null, lbBar = null;
+
+  function ensureLbUi() {
+    if (lbStrip) return;
+    lbCount = document.createElement('div');
+    lbCount.className = 'lb-count';
+    lb.appendChild(lbCount);
+
+    lbBar = document.createElement('div');
+    lbBar.className = 'lb-bar';
+    lbBar.appendChild(document.createElement('i'));
+    lb.appendChild(lbBar);
+
+    lbStrip = document.createElement('div');
+    lbStrip.className = 'lb-strip';
+    lb.appendChild(lbStrip);
+
+    var hint = document.createElement('div');
+    hint.className = 'lb-hint';
+    hint.innerHTML = '<kbd>←</kbd><kbd>→</kbd> 切换　<kbd>ESC</kbd> 关闭　点下方缩略图直达';
+    lb.appendChild(hint);
+
+    lbStrip.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-i]');
+      if (!b) return;
+      gi = parseInt(b.getAttribute('data-i'), 10);
+      renderLb();
+    });
+  }
+
+  function buildStrip() {
+    lbStrip.innerHTML = gal.map(function (it, k) {
+      return '<button type="button" class="lb-thumb" data-i="' + k + '" aria-label="第 ' + (k + 1) + ' 张：' + it.cap + '">' +
+        '<img src="' + it.src + '" alt="" loading="lazy" decoding="async"></button>';
+    }).join('');
+  }
+
   function renderLb() {
     var it = gal[gi]; if (!it) return;
-    lbImg.src = it.src; lbImg.alt = it.cap; lbCap.textContent = it.cap + '　·　' + (gi + 1) + ' / ' + gal.length;
+    lbImg.src = it.src; lbImg.alt = it.cap; lbCap.textContent = it.cap;
+    lbCount.textContent = ('0' + (gi + 1)).slice(-2) + ' / ' + ('0' + gal.length).slice(-2);
+    lbBar.firstChild.style.width = ((gi + 1) / gal.length * 100) + '%';
+    $$('.lb-thumb', lbStrip).forEach(function (b, k) {
+      b.classList.toggle('on', k === gi);
+      if (k === gi && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
   }
+
   function openLb(key, idx) {
     var arr = G[key]; if (!arr) return;
     gal = arr.map(function (a) { return { src: srcOf(a[0]), cap: a[1] }; });
@@ -350,7 +394,7 @@
     lastFocus = document.activeElement;
     document.body.classList.add('locked');
     lb.classList.add('on');
-    renderLb();
+    ensureLbUi(); buildStrip(); renderLb();
   }
   function closeLb() {
     lb.classList.remove('on');
@@ -362,7 +406,15 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-gallery]');
     if (t && !t.classList.contains('hidden')) {
-      openLb(t.getAttribute('data-gallery'), parseInt(t.getAttribute('data-index') || '0', 10));
+      var gkey = t.getAttribute('data-gallery');
+      var gidx = parseInt(t.getAttribute('data-index') || '-1', 10);
+      if (gidx < 0 && G[gkey]) {
+        /* 点哪张图就从哪张开：用文件名反查索引，不再一律从第一张开始 */
+        var clk = e.target.closest('img');
+        var nm = clk ? (clk.getAttribute('src') || '').split('/').pop().replace(/\.(webp|jpg|png)$/i, '') : '';
+        if (nm) G[gkey].forEach(function (a, k) { if (a[0] === nm) gidx = k; });
+      }
+      openLb(gkey, gidx < 0 ? 0 : gidx);
       return;
     }
     var z = e.target.closest('[data-zoom]');
