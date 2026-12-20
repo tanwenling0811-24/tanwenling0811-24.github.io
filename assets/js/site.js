@@ -421,6 +421,7 @@
     toast.textContent = msg; toast.classList.add('on');
     clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 1900);
   }
+  window.__toast = showToast;
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');
     if (!b) return;
