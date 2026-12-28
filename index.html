@@ -276,9 +276,9 @@
 
       <div class="films">
         <article class="film rv" data-video>
-          <div class="vid">
-            <video src="assets/video/dagongren_720.mp4" poster="assets/video/dagongren_720-poster.jpg" preload="none" playsinline muted loop></video>
-            <button class="play" aria-label="播放《打工人》"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+          <div class="vid" data-src="assets/video/dagongren_720.mp4" data-name="打工人">
+            <video src="assets/video/dagongren_720.mp4" poster="assets/video/dagongren_720-poster.jpg" preload="metadata" playsinline muted loop></video>
+            <button class="vopen" type="button" aria-label="全屏播放《打工人》"><i></i>全屏看</button>
           </div>
           <div class="fm">
             <div class="row"><h3>打工人</h3><span class="dur">4:3 · 30″ · 10 SHOTS</span></div>
@@ -293,9 +293,9 @@
         </article>
 
         <article class="film rv" data-video>
-          <div class="vid">
-            <video src="assets/video/forest_720.mp4" poster="assets/video/forest_720-poster.jpg" preload="none" playsinline muted loop></video>
-            <button class="play" aria-label="播放《森林治愈》"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+          <div class="vid" data-src="assets/video/forest_720.mp4" data-name="森林治愈">
+            <video src="assets/video/forest_720.mp4" poster="assets/video/forest_720-poster.jpg" preload="metadata" playsinline muted loop></video>
+            <button class="vopen" type="button" aria-label="全屏播放《森林治愈》"><i></i>全屏看</button>
           </div>
           <div class="fm">
             <div class="row"><h3>森林治愈</h3><span class="dur">4:3 · 30″</span></div>
@@ -453,6 +453,16 @@
 </div>
 
 <div class="toast" id="toast">已复制</div>
+
+<!-- ============ FILM PORTAL（全屏影片） ============ -->
+<div class="pfull" id="pfull" role="dialog" aria-modal="true" aria-label="影片全屏播放">
+  <video id="pfullVid" src="assets/video/dagongren_720.mp4" playsinline controls preload="metadata"></video>
+  <span class="pfull-n" id="pfullName"></span>
+  <button class="pfull-x" id="pfullX" type="button">CLOSE<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cur" id="cur" aria-hidden="true"><span class="cur-ring"></span><span class="cur-dot"></span><span class="cur-label" id="curLabel"></span></div>
 
 <script src="assets/js/kb.js" defer></script>
 </body>

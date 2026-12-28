@@ -375,6 +375,131 @@
     Array.prototype.forEach.call(document.querySelectorAll('.mk, .rise'), function (el) { el.classList.add('on'); });
   }
 
+  /* ------------------------------------------------------- film portal -- */
+  var pfull = document.getElementById('pfull');
+  var pfullVid = document.getElementById('pfullVid');
+  var pfullX = document.getElementById('pfullX');
+  var pfullName = document.getElementById('pfullName');
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.vid[data-src]'));
+  var ppLocked = false;
+
+  if (pfull && vids.length) {
+    /* 每块窗口：进视区自动静音循环（当预告片），离开暂停；指针在上方时跟着手微微转 */
+    vids.forEach(function (box) {
+      var v = box.querySelector('video');
+      if (!v) return;
+      if ('IntersectionObserver' in window) {
+        var ioV = new IntersectionObserver(function (rows) {
+          rows.forEach(function (r) {
+            if (r.isIntersecting) {
+              var play = v.play();
+              if (play && play.catch) play.catch(function () {});
+            } else {
+              v.pause();
+            }
+          });
+        }, { threshold: 0.3 });
+        ioV.observe(box);
+      }
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      function tilt() {
+        cx += (tx - cx) * 0.14;
+        cy += (ty - cy) * 0.14;
+        box.style.setProperty('--rx', (cy * -3.2).toFixed(2) + 'deg');
+        box.style.setProperty('--ry', (cx * 4).toFixed(2) + 'deg');
+        raf = (Math.abs(tx - cx) > 0.0006 || Math.abs(ty - cy) > 0.0006) ? requestAnimationFrame(tilt) : 0;
+      }
+      box.addEventListener('pointermove', function (e) {
+        if (isMobile() || RM) return;
+        var r = box.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width - 0.5;
+        ty = (e.clientY - r.top) / r.height - 0.5;
+        if (!raf) raf = requestAnimationFrame(tilt);
+      });
+      box.addEventListener('pointerleave', function () {
+        tx = ty = 0;
+        if (!raf) raf = requestAnimationFrame(tilt);
+      });
+    });
+
+    /* 点窗口 = 从这块圆角矩形扩到铺满 */
+    function openFull(box) {
+      var src = box.getAttribute('data-src');
+      var r = box.getBoundingClientRect();
+      pfull.style.setProperty('--pl', r.left + 'px');
+      pfull.style.setProperty('--pt', r.top + 'px');
+      pfull.style.setProperty('--pr', (window.innerWidth - r.right) + 'px');
+      pfull.style.setProperty('--pb', (window.innerHeight - r.bottom) + 'px');
+      pfull.style.setProperty('--prd', '40px');
+      if (pfullVid.getAttribute('src') !== src) pfullVid.setAttribute('src', src);
+      if (pfullName) pfullName.textContent = box.getAttribute('data-name') || '';
+      pfull.classList.add('open');
+      document.body.classList.add('lock');
+      ppLocked = true;
+      var p = pfullVid.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function closeFull() {
+      pfull.classList.remove('open');
+      document.body.classList.remove('lock');
+      ppLocked = false;
+      pfullVid.pause();
+    }
+    vids.forEach(function (box) {
+      box.addEventListener('click', function (e) { e.preventDefault(); openFull(box); });
+    });
+    if (pfullX) pfullX.addEventListener('click', closeFull);
+    pfull.addEventListener('click', function (e) { if (e.target === pfull) closeFull(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && ppLocked) closeFull();
+    });
+  }
+
+  /* ----------------------------------------------------------- cursor -- */
+  var cur = document.getElementById('cur');
+  var curLabel = document.getElementById('curLabel');
+  if (cur && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
+    document.documentElement.classList.add('hascursor');
+    var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    var rx = mx, ry = my, started = false, running = false;
+    var dot = cur.querySelector('.cur-dot');
+    var ring = cur.querySelector('.cur-ring');
+    function loopCur() {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate(-50%,-50%) translate3d(' + (rx - mx) + 'px,' + (ry - my) + 'px,0)';
+      var still = Math.abs(mx - rx) < 0.4 && Math.abs(my - ry) < 0.4;
+      running = still ? false : requestAnimationFrame(loopCur);
+    }
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      cur.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!started) { started = true; cur.classList.add('on'); }
+      if (!running) running = requestAnimationFrame(loopCur);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); started = false; });
+    /* 指向可点区域时放大一圈并给出动作词 */
+    var HINTS = [
+      ['.vid, .vopen', '全屏'],
+      ['.card, .thumbs img, [data-gal]', '打开'],
+      
+      ['.btn, .nav a, .pdf', '前往'],
+      ['.w-track, .track', '拖拽']
+    ];
+    document.addEventListener('pointerover', function (e) {
+      var t = e.target, label = '';
+      for (var i = 0; i < HINTS.length; i++) {
+        if (t.closest && t.closest(HINTS[i][0])) { label = HINTS[i][1]; break; }
+      }
+      if (label) {
+        curLabel.textContent = label;
+        cur.classList.add('is-focus');
+      } else {
+        cur.classList.remove('is-focus');
+      }
+    }, { passive: true });
+  }
+
   /* --------------------------------------------------------------- boot -- */
   function all() {
     fit(); fitHero(); measureTrack();
