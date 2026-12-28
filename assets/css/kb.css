@@ -450,3 +450,75 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .c-cta{flex-direction:column;align-items:stretch}
   .c-cta .btn{width:100%;flex:none}
 }
+
+/* ==========================================================================
+   MOTION LAYER — 滚动轨 / 逐行起幕 / 纸面颗粒
+   ========================================================================== */
+
+/* ---- 纸面颗粒（极淡，只为质感） ---- */
+body::after{content:"";position:fixed;inset:0;z-index:210;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px}
+
+/* ---- 右侧滚动进度轨 ---- */
+.railx{position:fixed;right:22px;top:50%;height:32svh;width:12px;transform:translateY(-50%);z-index:80;pointer-events:none;
+  opacity:0;animation:railIn .9s ease 1.5s both;transition:opacity .5s ease}
+@keyframes railIn{from{opacity:0}to{opacity:1}}
+.railx.gone{opacity:0!important}
+.railx .ln{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(125,125,125,.55)}
+.railx .fill{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:calc(var(--rp,0) * 100%);background:var(--accent)}
+.railx .dot{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;background:var(--accent);
+  transform:translateY(calc(var(--rp,0) * (32svh - 9px))) rotate(calc(var(--rp,0) * 900deg))}
+
+/* ---- 标题逐行起幕（.js 才隐藏，无脚本时正文照常可见） ---- */
+.mk{display:block;overflow:hidden;padding:.16em .12em .2em 0;margin:-.14em 0 -.18em}
+.mi{display:block;will-change:transform}
+.js .mi{transform:translateY(112%);transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
+.js .mk.on .mi{transform:none}
+
+/* ---- 眉标 / 副标题 ---- */
+.rise{will-change:opacity,transform}
+.js .rise{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .rise.on{opacity:1;transform:none}
+
+/* ---- 首屏入场 ---- */
+.h1{overflow:hidden}
+@keyframes heroLine{from{transform:translateY(114%)}to{transform:translateY(0)}}
+.h1 .l1 .sc{animation:heroLine 1.25s cubic-bezier(.16,1,.3,1) .1s both}
+.h1 .l2 .sc{animation:heroLine 1.25s cubic-bezier(.16,1,.3,1) .26s both}
+@keyframes heroRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-ui > *{animation:heroRise .95s cubic-bezier(.16,1,.3,1) both}
+.hero-ui > *:nth-child(1){animation-delay:.06s}
+.hero-ui > *:nth-child(2){animation-delay:.14s}
+.hero-ui > *:nth-child(3){animation-delay:.22s}
+.hero-ui > *:nth-child(4){animation-delay:.34s}
+@keyframes heroFade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.hero-obj img{animation:heroFade 1.4s cubic-bezier(.16,1,.3,1) .12s both}
+.hero-hint{animation:heroRise 1s ease 1.1s both}
+.nav{animation:navIn .8s ease both}
+@keyframes navIn{from{opacity:0}to{opacity:1}}
+
+/* ---- 首屏滚动提示让位给右侧进度轨 ---- */
+.hero-hint{display:none}
+
+/* ---- 作品轨上的游标 ---- */
+.w-bar .wdot{display:block;position:absolute;top:-2px;left:calc(14% + 86% * var(--wp,0));width:8px;height:8px;margin-left:-4px;background:var(--bg);box-shadow:0 0 0 1px rgba(0,0,0,.35);
+  transform:rotate(calc(var(--wp,0) * 720deg));transition:left .08s linear}
+
+/* ---- 灯箱入场 ---- */
+.lb .stage2 img{transform:translateY(12px) scale(.994);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .38s ease}
+.lb.open .stage2 img{transform:none;opacity:1}
+
+@media (max-width:899px){
+  .railx{right:5px;height:26svh;width:9px}
+  .railx .dot{width:7px;height:7px;margin-left:-3.5px;transform:translateY(calc(var(--rp,0) * (26svh - 7px))) rotate(calc(var(--rp,0) * 900deg))}
+  .mk{padding-right:.06em}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mi,.raise .rise{transform:none!important;transition:none!important;opacity:1!important}
+  .js .mi{transform:none}
+  .h1 .sc,.hero-ui > *,.hero-obj img,.hero-hint,.nav,.railx{animation:none}
+  .railx{opacity:1}
+  body::after{display:none}
+}

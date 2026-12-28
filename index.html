@@ -12,6 +12,7 @@
 <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/kb.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -34,6 +35,9 @@
     <button class="menu" id="menuBtn" aria-label="菜单" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
+
+<!-- ============ SCROLL RAIL ============ -->
+<div class="railx" aria-hidden="true"><span class="ln"></span><span class="fill"></span><span class="dot"></span></div>
 
 <main id="top">
 
@@ -135,7 +139,7 @@
           </a>
         </div>
 
-        <div class="w-bar" aria-hidden="true"><i id="wbar"></i></div>
+        <div class="w-bar" aria-hidden="true"><i id="wbar"></i><b class="wdot" id="wdot"></b></div>
         <div class="w-note"><span>01 — 06</span><span>滚动 / 拖动 横向浏览</span></div>
       </div>
     </div>
