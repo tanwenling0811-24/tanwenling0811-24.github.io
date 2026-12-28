@@ -103,13 +103,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--u));transform-origin:center;background:var(--bg);isolation:isolate}
 
-.hero-ui{position:absolute;left:48px;top:196px;width:360px}
-.hero-ui .label{margin-bottom:0}
+.hero-ui{position:absolute;left:48px;top:196px;width:max(360px,calc(360px * var(--u)))}
+.hero-ui .label{margin-bottom:0;white-space:nowrap}
+
 .hero-name-cn{font-family:var(--cn);font-weight:800;font-size:50px;letter-spacing:.03em;margin:26px 0 0;line-height:1.1}
 .hero-sub{font-family:var(--cn);font-size:16px;line-height:1.7;color:var(--mid);margin:14px 0 0}
 .hero-sub b{color:var(--ink);font-weight:700}
 .hero-btns{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.hero-btns .btn{width:276px}
+.hero-btns .btn{width:max(276px,calc(276px * var(--u)));white-space:nowrap}
 
 .hero-obj{position:absolute;left:470px;top:26px;width:620px;height:690px;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .hero-obj img{height:100%;width:auto;filter:drop-shadow(0 14px 30px rgba(21,25,25,.11))}

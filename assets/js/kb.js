@@ -20,19 +20,24 @@
   }
 
   function fitHero() {
+    var h1 = document.querySelector('.h1');
     var l1 = document.querySelector('.h1 .l1 .sc');
     var l2 = document.querySelector('.h1 .l2 .sc');
-    if (!l1 || !l2) return;
+    if (!h1 || !l1 || !l2) return;
     if (isMobile()) { root.style.removeProperty('--hs'); return; }
-    var target = 1440 - 44 - 44 - 52;        /* 左右留白 + 两个词之间的呼吸 */
-    function measureAt(size) {
+    /* 直接量两行字的真实关系：中间至少留出 GAP，右边不许越界。
+       之前用的是写死 1440 的宽度，窄一点的窗口两行就会压在一起。 */
+    var GAP = 48;
+    function fits(size) {
       root.style.setProperty('--hs', size + 'px');
-      return l1.getBoundingClientRect().width + l2.getBoundingClientRect().width;
+      var a = l1.getBoundingClientRect(), b = l2.getBoundingClientRect();
+      /* 第 2 行是贴右对齐的，右边距天然固定；只需保证两行之间留出空隙 */
+      return (b.left - a.right) >= GAP;
     }
-    var lo = 54, hi = 226;
-    for (var k = 0; k < 9; k++) {
+    var lo = 40, hi = Math.max(120, Math.min(246, window.innerWidth * 0.2));
+    for (var k = 0; k < 12; k++) {
       var mid = (lo + hi) / 2;
-      if (measureAt(mid) <= target) { lo = mid; } else { hi = mid; }
+      if (fits(mid)) { lo = mid; } else { hi = mid; }
     }
     root.style.setProperty('--hs', (Math.floor(lo * 10) / 10) + 'px');
   }
