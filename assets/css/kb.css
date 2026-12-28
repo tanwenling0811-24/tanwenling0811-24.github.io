@@ -667,3 +667,8 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
     -6px 0 10px rgba(255,255,255,.6),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55)}
 .pad[data-dir="u"] .ic-u,.pad[data-dir="r"] .ic-r,.pad[data-dir="d"] .ic-d,.pad[data-dir="l"] .ic-l{
   fill:var(--accent);filter:brightness(.95) drop-shadow(0 0 2px rgba(79,127,174,.55)) drop-shadow(0 0 1px #fff)}
+
+/* 厦门案例：图版底色跟随提案纸色，contain 留白不出灰边 */
+.plate[data-plate="xm"]{background:#ECE4CD}
+.plate[data-plate="xm"] .frame{background:#ECE4CD}
+.plate[data-plate="xm"] .cap{border-left-color:var(--accent)}
