@@ -26,8 +26,9 @@
     if (!h1 || !l1 || !l2) return;
     if (isMobile()) { root.style.removeProperty('--hs'); return; }
     /* 直接量两行字的真实关系：中间至少留出 GAP，右边不许越界。
-       之前用的是写死 1440 的宽度，窄一点的窗口两行就会压在一起。 */
-    var GAP = 48;
+       之前用的是写死 1440 的宽度，窄一点的窗口两行就会压在一起。
+       GAP 给到 200，两行不顶到边缘，四周留出呼吸，字也自然收小一档。 */
+    var GAP = 56;
     function fits(size) {
       root.style.setProperty('--hs', size + 'px');
       var a = l1.getBoundingClientRect(), b = l2.getBoundingClientRect();

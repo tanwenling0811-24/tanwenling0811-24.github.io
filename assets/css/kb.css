@@ -117,8 +117,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .h1{position:absolute;inset:0;z-index:3;margin:0;pointer-events:none;color:#fff;mix-blend-mode:difference;font-weight:400}
 .h1 .ln{position:absolute;white-space:nowrap;line-height:1;display:block}
-.h1 .l1{left:44px;bottom:54px}
-.h1 .l2{right:44px;bottom:54px}
+.h1 .l1{left:96px;bottom:54px}
+.h1 .l2{right:96px;bottom:54px}
 .h1 .l1 .sc{font-family:"Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.056em;font-size:var(--hs,185px)}
 .h1 .l2 .sc{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-weight:600;text-transform:uppercase;letter-spacing:-.045em;font-size:var(--hs,185px)}
 .h1 .dot{display:inline-block}
