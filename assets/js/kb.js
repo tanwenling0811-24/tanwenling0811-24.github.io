@@ -456,14 +456,14 @@
   }
 
   /* ----------------------------------------------------------- cursor -- */
-  var cur = document.getElementById('cur');
+  var curEl = document.getElementById('cur');
   var curLabel = document.getElementById('curLabel');
-  if (cur && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
+  if (curEl && window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !RM) {
     document.documentElement.classList.add('hascursor');
     var mx = window.innerWidth / 2, my = window.innerHeight / 2;
     var rx = mx, ry = my, started = false, running = false;
-    var dot = cur.querySelector('.cur-dot');
-    var ring = cur.querySelector('.cur-ring');
+    var dot = curEl.querySelector('.cur-dot');
+    var ring = curEl.querySelector('.cur-ring');
     function loopCur() {
       rx += (mx - rx) * 0.18;
       ry += (my - ry) * 0.18;
@@ -473,11 +473,16 @@
     }
     document.addEventListener('pointermove', function (e) {
       mx = e.clientX; my = e.clientY;
-      cur.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-      if (!started) { started = true; cur.classList.add('on'); }
+      curEl.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!started) { started = true; curEl.classList.add('on'); }
       if (!running) running = requestAnimationFrame(loopCur);
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); started = false; });
+    document.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget) curEl.classList.remove('on');
+    }, { passive: true });
+    document.addEventListener('pointerenter', function () {
+      if (started) curEl.classList.add('on');
+    }, { passive: true });
     /* 指向可点区域时放大一圈并给出动作词 */
     var HINTS = [
       ['.vid, .vopen', '全屏'],
@@ -493,9 +498,9 @@
       }
       if (label) {
         curLabel.textContent = label;
-        cur.classList.add('is-focus');
+        curEl.classList.add('is-focus');
       } else {
-        cur.classList.remove('is-focus');
+        curEl.classList.remove('is-focus');
       }
     }, { passive: true });
   }
