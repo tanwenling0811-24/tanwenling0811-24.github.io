@@ -549,8 +549,8 @@ body::after{content:"";position:fixed;inset:0;z-index:210;pointer-events:none;op
   font-size:12px;letter-spacing:.14em;cursor:pointer;transition:background .2s,color .2s}
 .pfull-x:hover{background:var(--bg);color:var(--ink)}
 .pfull-x svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.6;fill:none}
-.pfull-n{position:absolute;left:calc(30px * var(--u));bottom:calc(26px * var(--u));color:rgba(236,234,231,.7);
-  font-family:var(--cn);font-size:13px;letter-spacing:.16em}
+.pfull-n{position:absolute;left:calc(30px * var(--u));top:calc(34px * var(--u));color:rgba(236,234,231,.78);
+  font-family:var(--cn);font-size:13px;letter-spacing:.16em;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 
 /* 自定义光标：白色叠加差值混色，深浅底都看得见 */
 .cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;opacity:0;
