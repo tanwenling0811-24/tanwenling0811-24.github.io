@@ -505,6 +505,51 @@
     }, { passive: true });
   }
 
+  /* ----------------------------------------------------------------- pad -- */
+  /* From Uiverse.io by GreyD097 - https://uiverse.io/GreyD097/great-rat-93
+     MIT License, Copyright (c) GreyD097 */
+  var pad = document.getElementById('pad');
+  if (pad && !isMobile()) {
+    var padQ = pad.querySelectorAll('.pad-q [data-dir]');
+    var SECS = ['#top', '#work', '#process', '#film', '#press', '#about', '#contact'];
+    function cardStep() {
+      var cs = document.querySelectorAll('#track .card');
+      if (cs.length > 1) return Math.round(cs[1].offsetLeft - cs[0].offsetLeft);
+      return 460;
+    }
+    function padGo(d) {
+      if (d === 'l' || d === 'r') {
+        window.scrollBy({ top: (d === 'r' ? 1 : -1) * cardStep(), behavior: 'smooth' });
+        return;
+      }
+      var idx = 0;
+      for (var i = 0; i < SECS.length; i++) {
+        var s = document.querySelector(SECS[i]);
+        if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.35) idx = i;
+      }
+      var t = Math.max(0, Math.min(SECS.length - 1, idx + (d === 'd' ? 1 : -1)));
+      var el = document.querySelector(SECS[t]);
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + 1, behavior: 'smooth' });
+    }
+    Array.prototype.forEach.call(padQ, function (b) {
+      var d = b.getAttribute('data-dir');
+      b.addEventListener('pointerenter', function () { pad.setAttribute('data-dir', d); });
+      b.addEventListener('pointerleave', function () { if (pad.getAttribute('data-dir') === d) pad.removeAttribute('data-dir'); });
+      b.addEventListener('focus', function () { pad.setAttribute('data-dir', d); });
+      b.addEventListener('blur', function () { pad.removeAttribute('data-dir'); });
+      b.addEventListener('click', function (e) { e.preventDefault(); padGo(d); });
+    });
+    if (work && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) pad.classList.add('on');
+        else { pad.classList.remove('on'); pad.removeAttribute('data-dir'); }
+      }, { threshold: 0.05 }).observe(work);
+    } else {
+      pad.classList.add('on');
+    }
+  }
+
   /* --------------------------------------------------------------- boot -- */
   function all() {
     fit(); fitHero(); measureTrack();

@@ -156,7 +156,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .w-bar{position:absolute;left:58px;top:796px;width:1324px;height:4.5px;background:var(--line)}
 .w-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(.14);transform-origin:0 50%;will-change:transform}
-.w-note{position:absolute;left:58px;top:822px;display:flex;justify-content:space-between;width:1324px;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9A7A3}
+.w-note{position:absolute;left:58px;top:822px;display:flex;justify-content:space-between;width:1324px;padding-right:134px;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#A9A7A3}
 
 /* ==========================================================================
    BAND / SECTION HEADS (flow sections)
@@ -571,6 +571,7 @@ html.hascursor,html.hascursor *{cursor:none!important}
 @media (max-width:960px){
   .film .vid{border-radius:24px;transform:none!important}
   .vopen{opacity:1;transform:none;left:14px;bottom:14px}
+  .pad{display:none}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -611,3 +612,58 @@ html.hascursor,html.hascursor *{cursor:none!important}
 html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.booting .hero-hint{animation-play-state:paused}
 
 @media (prefers-reduced-motion:reduce){.kbl-wrap{display:none}}
+
+/* ------------------------------------------------------------------ pad -- */
+/* From Uiverse.io by GreyD097 - https://uiverse.io/GreyD097/great-rat-93
+   MIT License, Copyright (c) GreyD097 */
+.pad{position:absolute;right:52px;bottom:26px;width:200px;height:200px;z-index:6;
+  transform:scale(.5);transform-origin:100% 100%;opacity:0;pointer-events:none;
+  transition:opacity .45s ease}
+.pad.on{opacity:1;pointer-events:auto}
+.pad-ring{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background-image:linear-gradient(0,#F3F1ED,#A8A29B)}
+.pad-handle{width:155px;height:155px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:#CFCAC4;perspective:300px;
+  box-shadow:0 0 10px rgba(0,0,0,.5),0 10px 10px rgba(0,0,0,.2),
+    inset 0 0 16px rgba(0,0,0,.72),inset 0 0 24px rgba(0,0,0,.6),inset 0 0 48px rgba(0,0,0,.16)}
+.pad-btn{width:102px;height:102px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background-image:linear-gradient(0,#9C968F,#F2F0EC);
+  box-shadow:0 9px 14px rgba(0,0,0,.5),0 19px 8px -2px rgba(0,0,0,.2),0 33px 8px rgba(0,0,0,.35),
+    0 -12px 10px rgba(255,255,255,.6),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55);
+  transition:.25s ease-out}
+.pad-in{position:relative;width:85px;height:85px;border-radius:50%;
+  background-image:linear-gradient(180deg,#B7B2AC,#DFDBD6);
+  box-shadow:inset 0 3px 6px rgba(152,160,163,.4),inset 0 -3px 6px rgba(238,244,246,.4)}
+.pad-dot{position:absolute;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#F6F4F1;
+  box-shadow:0 2px 2px rgba(0,0,0,.3),inset 0 -2px 2px rgba(0,0,0,.18)}
+.pad-dot:nth-child(1){left:50%;top:10%}
+.pad-dot:nth-child(2){left:90%;top:50%}
+.pad-dot:nth-child(3){left:50%;top:90%}
+.pad-dot:nth-child(4){left:10%;top:50%}
+.pad-ic{position:absolute;transform:translate(-50%,-50%);width:30px;fill:#ABA69F;
+  filter:drop-shadow(1px 1px 1px rgba(255,255,255,.55));transition:fill .2s ease,filter .2s ease}
+.ic-u{top:-12%;left:50%}
+.ic-r{top:50%;left:112%}
+.ic-d{top:112%;left:50%}
+.ic-l{top:50%;left:-12%}
+.pad-q{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;transform:rotate(45deg)}
+.pad-q button{position:absolute;width:100px;height:100px;border:0;padding:0;background:transparent;-webkit-appearance:none}
+.pad-q [data-dir="u"]{left:0;top:0}
+.pad-q [data-dir="r"]{left:100px;top:0}
+.pad-q [data-dir="l"]{left:0;top:100px}
+.pad-q [data-dir="d"]{left:100px;top:100px}
+
+.pad[data-dir="u"] .pad-btn{transform-style:preserve-3d;transform:translate(0,-5px) rotateX(8deg);
+  box-shadow:0 7px 14px rgba(0,0,0,.5),0 14px 8px -5px rgba(0,0,0,.3),0 24px 8px rgba(0,0,0,.4),
+    -6px 0 10px rgba(255,255,255,.5),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55)}
+.pad[data-dir="r"] .pad-btn{transform-style:preserve-3d;transform:translate(5px,0) rotateY(8deg);
+  box-shadow:2px 9px 14px rgba(0,0,0,.4),2px 19px 8px -2px rgba(0,0,0,.2),2px 30px 8px rgba(0,0,0,.3),
+    -6px 0 10px rgba(255,255,255,.5),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55)}
+.pad[data-dir="l"] .pad-btn{transform-style:preserve-3d;transform:translate(-5px,0) rotateY(-8deg);
+  box-shadow:-2px 9px 14px rgba(0,0,0,.4),-2px 19px 8px -2px rgba(0,0,0,.2),-2px 30px 8px rgba(0,0,0,.3),
+    6px 0 10px rgba(255,255,255,.5),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55)}
+.pad[data-dir="d"] .pad-btn{transform-style:preserve-3d;transform:translate(0,5px) rotateX(-8deg);
+  box-shadow:0 5px 14px rgba(0,0,0,.6),0 19px 8px -2px rgba(0,0,0,.3),0 34px 8px rgba(0,0,0,.4),
+    -6px 0 10px rgba(255,255,255,.6),inset 0 3px 3px rgba(255,255,255,.6),inset 0 -3px 3px rgba(89,91,92,.55)}
+.pad[data-dir="u"] .ic-u,.pad[data-dir="r"] .ic-r,.pad[data-dir="d"] .ic-d,.pad[data-dir="l"] .ic-l{
+  fill:var(--accent);filter:brightness(.95) drop-shadow(0 0 2px rgba(79,127,174,.55)) drop-shadow(0 0 1px #fff)}
