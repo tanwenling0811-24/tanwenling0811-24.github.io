@@ -24,13 +24,17 @@
     var l2 = document.querySelector('.h1 .l2 .sc');
     if (!l1 || !l2) return;
     if (isMobile()) { root.style.removeProperty('--hs'); return; }
-    var keep = root.style.getPropertyValue('--hs');
-    root.style.setProperty('--hs', '100px');
-    var w1 = l1.getBoundingClientRect().width;
-    var w2 = l2.getBoundingClientRect().width;
-    var avail = 1440 - 44 - 44 - 30;
-    var hs = Math.min(210, 100 * avail / Math.max(1, w1 + w2));
-    root.style.setProperty('--hs', hs + 'px');
+    var target = 1440 - 44 - 44 - 52;        /* 左右留白 + 两个词之间的呼吸 */
+    function measureAt(size) {
+      root.style.setProperty('--hs', size + 'px');
+      return l1.getBoundingClientRect().width + l2.getBoundingClientRect().width;
+    }
+    var lo = 54, hi = 226;
+    for (var k = 0; k < 9; k++) {
+      var mid = (lo + hi) / 2;
+      if (measureAt(mid) <= target) { lo = mid; } else { hi = mid; }
+    }
+    root.style.setProperty('--hs', (Math.floor(lo * 10) / 10) + 'px');
   }
 
   /* ------------------------------------------------------------ lightbox -- */
