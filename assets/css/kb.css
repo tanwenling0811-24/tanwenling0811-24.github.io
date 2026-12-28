@@ -672,3 +672,7 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 .plate[data-plate="xm"]{background:#ECE4CD}
 .plate[data-plate="xm"] .frame{background:#ECE4CD}
 .plate[data-plate="xm"] .cap{border-left-color:var(--accent)}
+/* 阿绒案例：图版底色跟随提案暖米纸色 */
+.plate[data-plate="arong"]{background:#F3E9D6}
+.plate[data-plate="arong"] .frame{background:#F3E9D6}
+.plate[data-plate="arong"] .cap{border-left-color:var(--accent)}
