@@ -580,3 +580,34 @@ html.hascursor,html.hascursor *{cursor:none!important}
   .railx{transition:none}
   body::after{display:none}
 }
+
+/* ------------------------------------------------------------- loader -- */
+/* From Uiverse.io by alexruix - https://uiverse.io/alexruix/tame-fly-42
+   MIT License, Copyright (c) alexruix (Alex Ruiz) */
+.kbl-wrap{position:fixed;inset:0;z-index:400;display:grid;place-items:center;background:var(--bg);
+  animation:kbl-out .42s cubic-bezier(.4,0,.2,1) .8s forwards}
+.kbl{position:relative;width:120px;height:90px;--kbl-bar:rgba(21,25,25,.17)}
+.kbl:before{content:"";position:absolute;bottom:30px;left:50px;height:30px;width:30px;border-radius:50%;
+  background:var(--accent);animation:kbl-bounce .5s ease-in-out infinite alternate}
+.kbl:after{content:"";position:absolute;right:0;top:0;height:7px;width:45px;border-radius:4px;
+  box-shadow:0 5px 0 var(--kbl-bar),-35px 50px 0 var(--kbl-bar),-70px 95px 0 var(--kbl-bar);
+  animation:kbl-step 1s ease-in-out infinite}
+
+@keyframes kbl-bounce{
+  0%{transform:scale(1,.7)}
+  40%{transform:scale(.8,1.2)}
+  60%{transform:scale(1,1)}
+  100%{bottom:140px}
+}
+
+@keyframes kbl-step{
+  0%{box-shadow:0 10px 0 rgba(0,0,0,0),0 10px 0 var(--kbl-bar),-35px 50px 0 var(--kbl-bar),-70px 90px 0 var(--kbl-bar)}
+  100%{box-shadow:0 10px 0 var(--kbl-bar),-35px 50px 0 var(--kbl-bar),-70px 90px 0 var(--kbl-bar),-70px 90px 0 rgba(0,0,0,0)}
+}
+
+@keyframes kbl-out{to{opacity:0;visibility:hidden}}
+
+/* 过场期间按住首屏入场，等幕布抬起来再开始 */
+html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.booting .hero-hint{animation-play-state:paused}
+
+@media (prefers-reduced-motion:reduce){.kbl-wrap{display:none}}

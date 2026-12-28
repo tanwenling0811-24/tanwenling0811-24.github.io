@@ -12,9 +12,13 @@
 <link rel="preload" href="assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/kb.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','booting');setTimeout(function(){document.documentElement.classList.remove('booting')},900)</script>
 </head>
 <body>
+
+<!-- From Uiverse.io by alexruix - https://uiverse.io/alexruix/tame-fly-42
+     MIT License, Copyright (c) alexruix (Alex Ruiz) -->
+<div class="kbl-wrap" id="kbl" aria-hidden="true"><div class="kbl"></div></div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">

@@ -513,6 +513,14 @@
     }
   }
   all();
+  /* 过场幕布播完就摘掉，别留在 DOM 里 */
+  var kbl = document.getElementById('kbl');
+  if (kbl) {
+    kbl.addEventListener('animationend', function (e) {
+      if (e.animationName === 'kbl-out') kbl.remove();
+    });
+    setTimeout(function () { if (kbl.parentNode) kbl.remove(); }, 2600);
+  }
   window.addEventListener('resize', function () {
     fit(); fitHero(); measureTrack();
   });
