@@ -462,8 +462,8 @@ body::after{content:"";position:fixed;inset:0;z-index:210;pointer-events:none;op
 
 /* ---- 右侧滚动进度轨 ---- */
 .railx{position:fixed;right:22px;top:50%;height:32svh;width:12px;transform:translateY(-50%);z-index:80;pointer-events:none;
-  opacity:0;animation:railIn .9s ease 1.5s both;transition:opacity .5s ease}
-@keyframes railIn{from{opacity:0}to{opacity:1}}
+  opacity:0;transition:opacity .5s ease}
+.railx.on{opacity:1}
 .railx.gone{opacity:0!important}
 .railx .ln{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;background:rgba(125,125,125,.55)}
 .railx .fill{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:calc(var(--rp,0) * 100%);background:var(--accent)}
@@ -519,6 +519,6 @@ body::after{content:"";position:fixed;inset:0;z-index:210;pointer-events:none;op
   .mi,.raise .rise{transform:none!important;transition:none!important;opacity:1!important}
   .js .mi{transform:none}
   .h1 .sc,.hero-ui > *,.hero-obj img,.hero-hint,.nav,.railx{animation:none}
-  .railx{opacity:1}
+  .railx{transition:none}
   body::after{display:none}
 }

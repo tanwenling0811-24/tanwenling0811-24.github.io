@@ -326,6 +326,7 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
     railx.style.setProperty('--rp', p.toFixed(4));
+    railx.classList.toggle('on', p > 0.012);
     railx.classList.toggle('gone', p > 0.955 || isMobile() && p > 0.98);
   }
   railUpdate();
