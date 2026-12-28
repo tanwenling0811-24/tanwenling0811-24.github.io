@@ -49,7 +49,7 @@
     banmu: ['banmu-01-cover', 'banmu-02-kv-hills', 'banmu-03-kv-sign', 'banmu-04-about', 'banmu-05-ip',
       'banmu-06-grid', 'banmu-07-contrast', 'banmu-08-type', 'banmu-09-cards', 'banmu-12-gift',
       'banmu-13-space', 'banmu-14-mockups', 'banmu-15-posters'],
-    xm: ['xm-cover', 'xm-brief', 'xm-strategy', 'xm-ninesheet',
+    xm: ['xm-cover', 'xm-brief', 'xm-strategy', 'xm-nine9',
       'xm-char-fu', 'xm-char-lu', 'xm-char-cai', 'xm-char-shun', 'xm-char-wen', 'xm-char-fa',
       'xm-char-chi', 'xm-char-teng', 'xm-char-jun',
       'xm-anatomy', 'xm-colour', 'xm-type', 'xm-grid', 'xm-rules',
