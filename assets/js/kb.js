@@ -58,7 +58,7 @@
       'nova-06-type', 'nova-07-applications', 'nova-08-packaging', 'nova-09-material', 'nova-10-dieline',
       'nova-11-panel', 'nova-12-finish', 'nova-13-series', 'nova-14-retail'],
     arong: ['arong-summary', 'arong-01', 'arong-02', 'arong-03', 'arong-04', 'arong-05',
-      'arong-06', 'arong-07', 'arong-08'],
+      'arong-06', 'arong-07', 'arong-goods'],
     shuibao: ['ip-board'],
     film: ['dgr-char', 'dgr-board1', 'dgr-board2', 'dgr-art1', 'dgr-art3', 'dgr-art4', 'dgr-scene1',
       'dgr-scene2', 'forest-char', 'forest-board1', 'forest-board2', 'forest-art2', 'forest-scene1'],
