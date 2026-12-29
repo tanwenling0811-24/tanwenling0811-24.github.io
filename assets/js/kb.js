@@ -713,7 +713,7 @@
     var cctx = cvEl && cvEl.getContext ? cvEl.getContext('2d') : null;
     var tipEl = document.getElementById('curTip');
     var tctx = tipEl && tipEl.getContext ? tipEl.getContext('2d') : null;
-    var PN = 26, SPRING = 0.52, DAMP = 0.46;
+    var PN = 20, SPRING = 0.58, DAMP = 0.44;
     var px = [], pv = [], press = 1, pressT = 1, cdpr = 1;
     function sizeCur() {
       if (!cctx) return;
@@ -780,7 +780,7 @@
       cctx.lineCap = 'round';
       cctx.lineJoin = 'round';
       /* 六段：宽 → 窄，实 → 虚 */
-      var W = [8.6, 7, 5.2, 3.4, 2, 1.1], A = [0.34, 0.32, 0.28, 0.22, 0.15, 0.09];
+      var W = [7.4, 6, 4.4, 2.8, 1.7, 0.9], A = [0.5, 0.47, 0.4, 0.31, 0.2, 0.1];
       for (s = 0; s < 6; s++) {
         var a = Math.round(s * (PN - 1) / 6), b = Math.round((s + 1) * (PN - 1) / 6);
         if (b <= a) continue;
