@@ -891,3 +891,92 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
   .plate{perspective:none;}
   .plate .frame:not(.six), .plate .six-stage{transform:none!important;}
 }
+
+/* ==========================================================================
+   ARC LIST（Work 区）
+   参考 React Bits Pro / Arc List：一排标题沿弧线排开，旁边跟一张预览，
+   指到哪一行，预览就换成那个项目。本站是静态站，按同一形式手写一份。
+   ========================================================================== */
+.arc{
+  position:absolute;left:48px;right:52px;top:384px;
+  display:flex;align-items:flex-start;gap:44px;
+}
+.arc-list{list-style:none;margin:0;padding:0;width:640px;flex:none}
+.arc-list li{transform-origin:left center}
+.arc-list li:nth-child(1){transform:rotate(-5.5deg) translateY(-3px)}
+.arc-list li:nth-child(2){transform:rotate(-2.8deg) translateY(-1px)}
+.arc-list li:nth-child(3),
+.arc-list li:nth-child(4){transform:rotate(0deg)}
+.arc-list li:nth-child(5){transform:rotate(2.8deg) translateY(1px)}
+.arc-list li:nth-child(6){transform:rotate(5.5deg) translateY(3px)}
+.arc-list li a{
+  display:flex;align-items:center;gap:16px;
+  padding:9px 0;text-decoration:none;color:#8A8E8C;
+  transform-origin:left center;
+  transition:color .28s, transform .44s cubic-bezier(.2,.8,.3,1);
+}
+.arc-list li b{
+  font-family:"Archivo Black",sans-serif;font-weight:400;
+  font-size:12px;line-height:1;letter-spacing:.12em;color:#656967;flex:none;width:26px;
+  transition:color .28s;
+}
+.arc-list li span{
+  font-family:var(--cn);font-weight:800;font-size:36px;line-height:1.15;
+  letter-spacing:.01em;white-space:nowrap;
+}
+.arc-list li.on a{color:var(--bg);transform:translateX(18px)}
+.arc-list li.on b{color:var(--accent)}
+.arc-list li a:hover{color:var(--bg)}
+.arc-list:hover li{opacity:.45}
+.arc-list:hover li.on{opacity:1}
+.arc-list li a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+
+.w-note .wn-b{display:none}
+.arc-view{flex:1;min-width:0}
+.arc-shot{
+  position:relative;width:100%;height:372px;overflow:hidden;background:#0B0F0E;
+}
+.arc-shot{cursor:pointer}
+.arc-shot .bl{
+  position:absolute;inset:0;background-size:cover;background-position:center;
+  filter:blur(26px) brightness(.5) saturate(1.05);
+  transform:scale(1.15);opacity:0;transition:opacity .55s ease;
+}
+.arc-shot .bl.on{opacity:1}
+.arc-shot img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  object-position:center center;
+  transform:scale(1.015);opacity:0;
+  transition:opacity .5s ease, transform .9s cubic-bezier(.2,.8,.3,1);
+}
+.arc-shot img[data-fit="cover"]{object-fit:cover}
+.arc-shot img[data-fit="cover-top"]{object-fit:cover;object-position:center top}
+.arc-shot img.on{opacity:1;transform:scale(1)}
+.arc-foot{
+  display:flex;align-items:baseline;justify-content:flex-start;gap:0;
+  margin-top:14px;padding-right:170px;
+  font-family:"Archivo",sans-serif;font-weight:700;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8A8E8C;
+}
+.arc-foot strong{color:var(--bg);font-weight:700}
+.arc-foot #arcTag{margin-left:26px;font-family:var(--cn);letter-spacing:.08em}
+.arc-foot #arcGo{margin-left:auto}
+
+@media (max-width:899px){
+  .arc{
+    position:static;left:auto;right:auto;top:auto;
+    display:flex;flex-direction:column-reverse;gap:0;
+    padding:0 var(--gut);margin-top:24px;
+  }
+  .arc-list{width:100%}
+  .arc-list li{transform:none!important}
+  .arc-list li a{padding:9px 0;gap:10px}
+  .arc-list li span{font-size:21px;white-space:normal}
+  .arc-list li b{width:22px;font-size:10.5px}
+  .arc-list li.on a{transform:translateX(8px)}
+  .arc-view{width:100%}
+  .arc-shot{height:auto;aspect-ratio:16/10;margin-bottom:16px}
+  .arc-foot{margin-top:10px;padding-right:0;font-size:10px}
+  .w-note .wn-a{display:none}
+  .w-note .wn-b{display:inline}
+}

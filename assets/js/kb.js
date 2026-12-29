@@ -260,6 +260,52 @@
     }, true);
   }
 
+  /* ------------------------------------------------------------ arc list -- */
+  var arc = document.getElementById('arc');
+  var arcItems = arc ? [].slice.call(arc.querySelectorAll('.arc-list li')) : [];
+  var arcShots = arc ? [].slice.call(arc.querySelectorAll('.arc-shot img')) : [];
+  var arcBlurs = arcShots.map(function (im) {
+    var bl = document.createElement('i');
+    bl.className = 'bl';
+    bl.style.backgroundImage = 'url("' + im.getAttribute('src') + '")';
+    im.parentNode.insertBefore(bl, im);
+    return bl;
+  });
+  var arcName = document.getElementById('arcName');
+  var arcGo = document.getElementById('arcGo');
+  var ARC_NAMES = ['半亩茶 BANMU TEA', '一城九福 CITY OF NINE', 'NOVA 品牌与包装',
+    '阿绒 A RONG', '景田水宝 GANTEN', '泡泡玛特短片 ×2'];
+  var ARC_GO = ['看整套 13 张', '看整套 23 张', '看整套 20 张', '看整套 9 张',
+    '看 1 张体系图', '看 9 张过程'];
+  var ARC_TAGS = ['品牌全案 · 13 张', '字体与海报 · 23 张', '品牌与包装 · 20 张',
+    'IP 形象全案 · 9 张', 'IP 延展 · 1 张体系图', '影像动效 · 9 张过程'];
+  var arcTag = document.getElementById('arcTag');
+  var arcIdx = 0;
+
+  function arcSelect(i) {
+    if (!arcItems.length) return;
+    arcIdx = ((i % arcItems.length) + arcItems.length) % arcItems.length;
+    arcItems.forEach(function (li, k) { li.classList.toggle('on', k === arcIdx); });
+    arcShots.forEach(function (im, k) { im.classList.toggle('on', k === arcIdx); });
+    arcBlurs.forEach(function (bl, k) { bl.classList.toggle('on', k === arcIdx); });
+    if (arcName) arcName.textContent = ARC_NAMES[arcIdx] || '';
+    if (arcTag) arcTag.textContent = ARC_TAGS[arcIdx] || '';
+    if (arcGo) arcGo.textContent = ARC_GO[arcIdx] || '';
+  }
+  arcItems.forEach(function (li, i) {
+    li.addEventListener('mouseenter', function () { arcSelect(i); });
+    li.addEventListener('focusin', function () { arcSelect(i); });
+  });
+  arcSelect(0);
+  /* 点预览图＝打开当前这一项（手机上没有 hover，靠点开） */
+  var arcShot = arc ? arc.querySelector('.arc-shot') : null;
+  if (arcShot) {
+    arcShot.addEventListener('click', function () {
+      var a = arcItems[arcIdx] && arcItems[arcIdx].querySelector('a');
+      if (a) a.click();
+    });
+  }
+
   /* --------------------------------------------------------------- rail -- */
   document.querySelectorAll('.rail').forEach(function (rail) {
     var key = rail.getAttribute('data-rail');
@@ -573,7 +619,7 @@
       ['.card, .thumbs img, [data-gal]', '打开'],
       
       ['.btn, .nav a, .pdf', '前往'],
-      ['.w-track, .track', '拖拽']
+      ['.arc-list li', '切换']
     ];
     document.addEventListener('pointerover', function (e) {
       var t = e.target, label = '';
@@ -603,6 +649,7 @@
     }
     function padGo(d) {
       if (d === 'l' || d === 'r') {
+        if (arcItems.length) { arcSelect(arcIdx + (d === 'r' ? 1 : -1)); return; }
         window.scrollBy({ top: (d === 'r' ? 1 : -1) * cardStep(), behavior: 'smooth' });
         return;
       }
