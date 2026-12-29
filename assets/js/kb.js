@@ -706,24 +706,129 @@
     var rx = mx, ry = my, started = false, running = false;
     var dot = curEl.querySelector('.cur-dot');
     var ring = curEl.querySelector('.cur-ring');
-    function loopCur() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.transform = 'translate(-50%,-50%) translate3d(' + (rx - mx) + 'px,' + (ry - my) + 'px,0)';
-      var still = Math.abs(mx - rx) < 0.4 && Math.abs(my - ry) < 0.4;
-      running = still ? false : requestAnimationFrame(loopCur);
+    /* Smooth Cursor 手写版：一串弹簧点接成一条由粗到细、由实到虚的拖尾，
+       头点贴手当触点。参数参照 React Bits Pro 默认值再按站点收短：
+       26 点 / 弹簧 0.52 / 阻尼 0.46 / 悬停 0.5 / 按下 0.7 */
+    var cvEl = document.getElementById('curTrail');
+    var cctx = cvEl && cvEl.getContext ? cvEl.getContext('2d') : null;
+    var tipEl = document.getElementById('curTip');
+    var tctx = tipEl && tipEl.getContext ? tipEl.getContext('2d') : null;
+    var PN = 26, SPRING = 0.52, DAMP = 0.46;
+    var px = [], pv = [], press = 1, pressT = 1, cdpr = 1;
+    function sizeCur() {
+      if (!cctx) return;
+      cdpr = Math.min(2, window.devicePixelRatio || 1);
+      cvEl.width = Math.round(window.innerWidth * cdpr);
+      cvEl.height = Math.round(window.innerHeight * cdpr);
+      cvEl.style.width = window.innerWidth + 'px';
+      cvEl.style.height = window.innerHeight + 'px';
+      cctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      if (tctx) {
+        tipEl.width = Math.round(window.innerWidth * cdpr);
+        tipEl.height = Math.round(window.innerHeight * cdpr);
+        tipEl.style.width = window.innerWidth + 'px';
+        tipEl.style.height = window.innerHeight + 'px';
+        tctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+      }
+    }
+    function seedCur() {
+      for (var i = 0; i < PN; i++) { px[i].x = mx; px[i].y = my; pv[i].x = 0; pv[i].y = 0; }
+    }
+    if (cctx) {
+      sizeCur();
+      for (var ci = 0; ci < PN; ci++) { px.push({ x: mx, y: my }); pv.push({ x: 0, y: 0 }); }
+      window.addEventListener('resize', function () { sizeCur(); seedCur(); });
+      document.addEventListener('mousedown', function () { pressT = 0.7; }, { passive: true });
+      document.addEventListener('mouseup', function () { pressT = 1; }, { passive: true });
+    }
+    function clearCur() {
+      if (cctx) cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (tctx) tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+    /* 段与段用相邻点中点衔接，避免折角 */
+    function segPath(a, b) {
+      var i, x0, y0;
+      if (a > 0) {
+        x0 = (px[a].x + px[a - 1].x) / 2; y0 = (px[a].y + px[a - 1].y) / 2;
+      } else { x0 = px[0].x; y0 = px[0].y; }
+      cctx.beginPath();
+      cctx.moveTo(x0, y0);
+      for (i = a; i < b; i++) {
+        cctx.quadraticCurveTo(px[i].x, px[i].y, (px[i].x + px[i + 1].x) / 2, (px[i].y + px[i + 1].y) / 2);
+      }
+      cctx.lineTo(px[b].x, px[b].y);
+      cctx.stroke();
+    }
+    function trailCur() {
+      if (!cctx) { running = false; return; }
+      var i, s;
+      press += (pressT - press) * 0.26;
+      /* 瞬移（换窗口、甩出视口）时直接收链，别拉出一根贯穿全屏的直线 */
+      if (Math.abs(mx - px[0].x) > 320 || Math.abs(my - px[0].y) > 320) seedCur();
+      px[0].x += (mx - px[0].x) * 0.6;
+      px[0].y += (my - px[0].y) * 0.6;
+      for (i = 1; i < PN; i++) {
+        var p = px[i], v = pv[i], q = px[i - 1];
+        v.x = (v.x + (q.x - p.x) * SPRING) * DAMP;
+        v.y = (v.y + (q.y - p.y) * SPRING) * DAMP;
+        p.x += v.x; p.y += v.y;
+      }
+      var dx = px[0].x - px[PN - 1].x, dy = px[0].y - px[PN - 1].y;
+      var span = Math.sqrt(dx * dx + dy * dy);
+      var wide = (curEl.classList.contains('is-focus') ? 0.5 : 1) * press * (1 + Math.min(0.5, span / 34));
+      cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      cctx.lineCap = 'round';
+      cctx.lineJoin = 'round';
+      /* 六段：宽 → 窄，实 → 虚 */
+      var W = [8.6, 7, 5.2, 3.4, 2, 1.1], A = [0.34, 0.32, 0.28, 0.22, 0.15, 0.09];
+      for (s = 0; s < 6; s++) {
+        var a = Math.round(s * (PN - 1) / 6), b = Math.round((s + 1) * (PN - 1) / 6);
+        if (b <= a) continue;
+        cctx.lineWidth = Math.max(0.7, W[s] * wide);
+        cctx.strokeStyle = 'rgba(255,255,255,' + (A[s] * (0.55 + 0.45 * press)) + ')';
+        segPath(a, b);
+      }
+      /* 触点：单独一层正常混合，墨黑实心 + 米白细边（按下压成横扁） */
+      if (tctx) {
+        var hx = px[0].x, hy = px[0].y;
+        tctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        var g = tctx.createRadialGradient(hx, hy, 0, hx, hy, 13 * press);
+        g.addColorStop(0, 'rgba(21,25,25,0.14)');
+        g.addColorStop(1, 'rgba(21,25,25,0)');
+        tctx.beginPath();
+        tctx.arc(hx, hy, 13 * press, 0, 6.2832);
+        tctx.fillStyle = g;
+        tctx.fill();
+        tctx.beginPath();
+        tctx.ellipse(hx, hy, 3.6 * press * 1.16, 3.6 * press * 0.84, 0, 0, 6.2832);
+        tctx.fillStyle = '#151919';
+        tctx.fill();
+        tctx.lineWidth = 1;
+        tctx.strokeStyle = 'rgba(236,234,231,0.9)';
+        tctx.stroke();
+      }
+      var tail = pv[PN - 1];
+      var moving = Math.abs(tail.x) > 0.03 || Math.abs(tail.y) > 0.03 ||
+                   Math.abs(mx - px[0].x) > 0.3 || Math.abs(my - px[0].y) > 0.3 ||
+                   Math.abs(press - pressT) > 0.004;
+      running = moving ? requestAnimationFrame(trailCur) : false;
     }
     document.addEventListener('pointermove', function (e) {
       mx = e.clientX; my = e.clientY;
       curEl.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
-      if (!started) { started = true; curEl.classList.add('on'); }
-      if (!running) running = requestAnimationFrame(loopCur);
+      if (!started) { started = true; curEl.classList.add('on'); if (cvEl) cvEl.classList.add('on'); if (tipEl) tipEl.classList.add('on'); }
+      if (!running) running = requestAnimationFrame(trailCur);
     }, { passive: true });
     document.addEventListener('pointerout', function (e) {
-      if (!e.relatedTarget) curEl.classList.remove('on');
+      if (!e.relatedTarget) {
+        curEl.classList.remove('on');
+        if (cvEl) cvEl.classList.remove('on');
+        if (tipEl) tipEl.classList.remove('on');
+        clearCur();
+      }
     }, { passive: true });
     document.addEventListener('pointerenter', function () {
-      if (started) curEl.classList.add('on');
+      if (started) { curEl.classList.add('on'); if (cvEl) cvEl.classList.add('on'); if (tipEl) tipEl.classList.add('on'); }
     }, { passive: true });
     /* 指向可点区域时放大一圈并给出动作词 */
     var HINTS = [
