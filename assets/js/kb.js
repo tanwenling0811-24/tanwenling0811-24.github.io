@@ -332,24 +332,28 @@
       });
     }
     document.querySelectorAll('[data-scatter]').forEach(function (el) {
-      if (el.querySelector('.sc-ch')) return;
-      var chars = [];
-      scatterize(el, chars);
-      if (!chars.length) return;
+      if (!el.querySelector('.sc-ch')) {
+        var seed = [];
+        scatterize(el, seed);
+        if (!seed.length) return;
+      }
+      /* 注意：入场遮罩动画会重写这些标题的 innerHTML，所以不能缓存字节点，
+         每次悬停都现场取一遍，重建过也照样能散 */
+      function kids() { return Array.prototype.slice.call(el.querySelectorAll('.sc-ch')); }
       var timer = null, fs = 0;
       function scatter() {
         clearTimeout(timer);
+        var chars = kids();
+        if (!chars.length) return;
         fs = parseFloat(getComputedStyle(el).fontSize) || 20;
         var hold = (0.55 + Math.min(0.55, fs / 160)) * 1000;
-        /* 中文小标题只轻震（散大了读不出来），英文巨字才真正炸开 */
-        var amp = fs < 34 ? fs * 0.34 : fs * Math.min(0.92, 0.4 + fs / 150);
-        var cn = (chars.length - 1) / 2;
-        chars.forEach(function (ch, i) {
-          /* 往两端拉开、再上下错落，字不会互相压在一起 */
-          var t = cn > 0 ? (i - cn) / cn : 0;
-          var dx = t * amp * 1.15 + (Math.random() * 2 - 1) * amp * 0.22;
-          var dy = (Math.random() * 2 - 1) * amp * 0.75;
-          var rot = (Math.random() * 2 - 1) * Math.min(30, fs * (fs < 34 ? 0.26 : 0.34));
+        /* 中文小标题只轻震；大标题要炸，但位移别超过一个字宽，超过字就散成碎片读不出来了 */
+        var amp = fs < 34 ? fs * 0.34 : Math.min(fs * 0.62, 58);
+        chars.forEach(function (ch) {
+          /* 每个字围着自己原位炸开：横向不乱拉（会像掉字），主要靠上下错落和歪 */
+          var dx = (Math.random() * 2 - 1) * amp * 0.12;
+          var dy = (Math.random() * 2 - 1) * amp * 0.42;
+          var rot = (Math.random() * 2 - 1) * Math.min(16, fs * (fs < 34 ? 0.24 : 0.24));
           ch.style.transitionDuration = (0.22 + Math.min(0.2, fs / 420)).toFixed(2) + 's';
           ch.style.transitionTimingFunction = 'cubic-bezier(.12,.9,.2,1)';
           ch.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) +
@@ -360,7 +364,7 @@
       function reset() {
         clearTimeout(timer);
         var back = (0.85 + (fs || 20) / 110).toFixed(2) + 's';
-        chars.forEach(function (ch) {
+        kids().forEach(function (ch) {
           ch.style.transitionDuration = back;
           ch.style.transitionTimingFunction = 'cubic-bezier(.16,1.12,.3,1)';
           ch.style.transform = '';

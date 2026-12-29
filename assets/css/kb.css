@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero-obj img{height:100%;width:auto;filter:drop-shadow(0 14px 30px rgba(21,25,25,.11))}
 
 .h1{position:absolute;inset:0;z-index:3;margin:0;pointer-events:none;color:#fff;mix-blend-mode:difference;font-weight:400}
-.h1 .ln{position:absolute;white-space:nowrap;line-height:1;display:block}
+.h1 .ln{position:absolute;white-space:nowrap;line-height:1;display:block;pointer-events:auto}
 .h1 .l1{left:96px;bottom:54px}
 .h1 .l2{right:96px;bottom:54px}
 .h1 .l1 .sc{font-family:"Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.056em;font-size:var(--hs,185px)}
@@ -987,6 +987,8 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
    本站是静态站，按同样行为手写一份，位移与时长跟着字号走。
    ========================================================================== */
 [data-scatter]{position:relative}
+/* 首屏 h1 本来就是 absolute 满屏定位，别被上面的 relative 覆盖 */
+.h1[data-scatter]{position:absolute}
 [data-scatter]:hover{z-index:6}
 [data-scatter] .sc-ch{
   display:inline-block;white-space:pre;will-change:transform;
