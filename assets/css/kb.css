@@ -982,25 +982,16 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 }
 
 /* ==========================================================================
-   TEXT SCATTER（工具 / 技能标签）
-   参考 React Bits Pro / Text Scatter：指上去字散开，等一下再弹回原位。
-   本站是静态站，按同样行为手写一份（velocity / rotation / returnAfter 可调）。
+   TEXT SCATTER（大标题：作品区招牌字 / 章节标题 / 案例名 / 联系区）
+   参考 React Bits Pro / Text Scatter：指上去字散开，停一下再弹回原位。
+   本站是静态站，按同样行为手写一份，位移与时长跟着字号走。
    ========================================================================== */
-.tag{
-  position:relative;
-  transition:border-color .4s ease,background-color .4s ease,color .4s ease;
-}
-.tag:hover,.tag:focus-visible{z-index:5}
-.tag .sc-ch{
+[data-scatter]{position:relative}
+[data-scatter]:hover{z-index:6}
+[data-scatter] .sc-ch{
   display:inline-block;white-space:pre;will-change:transform;
-  transition:transform 1s cubic-bezier(.16,1.12,.3,1);
-}
-.tag.is-sc{
-  border-color:rgba(21,25,25,.34);
-  background:rgba(255,255,255,.62);
-  box-shadow:0 7px 16px rgba(21,25,25,.09);
-  color:var(--ink);
+  transition:transform 1.4s cubic-bezier(.16,1.12,.3,1);
 }
 @media (prefers-reduced-motion:reduce){
-  .tag .sc-ch{transition:none!important;transform:none!important}
+  [data-scatter] .sc-ch{transition:none!important;transform:none!important}
 }

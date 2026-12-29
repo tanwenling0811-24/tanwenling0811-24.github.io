@@ -310,52 +310,66 @@
   /* From React Bits Pro / Text Scatter - letters scatter, then fall back. */
   var canHover = !window.matchMedia || window.matchMedia('(hover:hover)').matches;
   if (canHover) {
-    var SC_VEL = 17;      /* 散开的幅度基准（px） */
-    var SC_ROT = 30;      /* 最大旋转角度 */
-    var SC_HOLD = 820;    /* 散开后停多久开始回位（ms） */
-    document.querySelectorAll('.tag').forEach(function (tag) {
-      var text = tag.textContent;
-      if (!text || tag.querySelector('.sc-ch')) return;
-      tag.textContent = '';
-      var chars = [];
-      Array.prototype.forEach.call(text, function (ch) {
-        var i = document.createElement('i');
-        i.className = 'sc-ch';
-        i.textContent = ch;
-        tag.appendChild(i);
-        chars.push(i);
+    var SC_SKIP = '.h2cn, small, .h1-hint, .sc-ch';
+    function scatterize(node, chars) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var t = n.nodeValue;
+          if (!t || !t.trim()) return;                 /* 纯空白节点原样留着 */
+          var frag = document.createDocumentFragment();
+          Array.prototype.forEach.call(t, function (ch) {
+            var it = document.createElement('i');
+            it.className = 'sc-ch';
+            it.textContent = ch;
+            frag.appendChild(it);
+            chars.push(it);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) {
+          if (n.matches && n.matches(SC_SKIP)) return;  /* 副标、说明小字不拆 */
+          scatterize(n, chars);
+        }
       });
-      var timer = null;
+    }
+    document.querySelectorAll('[data-scatter]').forEach(function (el) {
+      if (el.querySelector('.sc-ch')) return;
+      var chars = [];
+      scatterize(el, chars);
+      if (!chars.length) return;
+      var timer = null, fs = 0;
       function scatter() {
         clearTimeout(timer);
-        tag.classList.add('is-sc');
-        var n = chars.length, mid = (n - 1) / 2;
+        fs = parseFloat(getComputedStyle(el).fontSize) || 20;
+        var hold = (0.55 + Math.min(0.55, fs / 160)) * 1000;
+        /* 中文小标题只轻震（散大了读不出来），英文巨字才真正炸开 */
+        var amp = fs < 34 ? fs * 0.34 : fs * Math.min(0.92, 0.4 + fs / 150);
+        var cn = (chars.length - 1) / 2;
         chars.forEach(function (ch, i) {
-          var dir = i - mid;                                  /* 离中心的字位移更大，字距整体拉开 */
-          var spread = mid > 0 ? dir / mid : 0;
-          var dx = spread * SC_VEL * 0.62 + (Math.random() * 2 - 1) * 1.2;
-          var dy = (Math.random() * 2 - 1) * SC_VEL * 0.13;
-          var rot = (Math.random() * 2 - 1) * SC_ROT * 0.26;
-          ch.style.transitionDuration = '.34s';
-          ch.style.transitionTimingFunction = 'cubic-bezier(.14,.9,.2,1)';
-          ch.style.transform = 'translate(' + dx.toFixed(1) + 'px,' +
-            dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+          /* 往两端拉开、再上下错落，字不会互相压在一起 */
+          var t = cn > 0 ? (i - cn) / cn : 0;
+          var dx = t * amp * 1.15 + (Math.random() * 2 - 1) * amp * 0.22;
+          var dy = (Math.random() * 2 - 1) * amp * 0.75;
+          var rot = (Math.random() * 2 - 1) * Math.min(30, fs * (fs < 34 ? 0.26 : 0.34));
+          ch.style.transitionDuration = (0.22 + Math.min(0.2, fs / 420)).toFixed(2) + 's';
+          ch.style.transitionTimingFunction = 'cubic-bezier(.12,.9,.2,1)';
+          ch.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) +
+            'px) rotate(' + rot.toFixed(1) + 'deg)';
         });
-        timer = setTimeout(reset, SC_HOLD);
+        timer = setTimeout(reset, hold);
       }
       function reset() {
         clearTimeout(timer);
-        tag.classList.remove('is-sc');
+        var back = (0.85 + (fs || 20) / 110).toFixed(2) + 's';
         chars.forEach(function (ch) {
-          ch.style.transitionDuration = '1s';
+          ch.style.transitionDuration = back;
           ch.style.transitionTimingFunction = 'cubic-bezier(.16,1.12,.3,1)';
           ch.style.transform = '';
         });
       }
-      tag.addEventListener('mouseenter', scatter);
-      tag.addEventListener('mouseleave', reset);
-      tag.addEventListener('focusin', scatter);
-      tag.addEventListener('focusout', reset);
+      el.addEventListener('mouseenter', scatter);
+      el.addEventListener('mouseleave', reset);
+      el.addEventListener('focusin', scatter);
+      el.addEventListener('focusout', reset);
     });
   }
 
