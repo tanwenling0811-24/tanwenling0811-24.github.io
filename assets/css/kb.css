@@ -677,80 +677,102 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 .plate[data-plate="arong"] .frame{background:#F3E9D6}
 .plate[data-plate="arong"] .cap{border-left-color:var(--accent)}
 /* ==========================================================================
-   JELLY BUTTON
-   From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/horrible-husky-70
-   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+   SLANT BUTTON
+   From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/stupid-vampirebat-24
+   MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
 
-   结构沿用站内 .btn（尺寸 / 字距 / 图标），只把表面换成糖胶质感：
-   顶部高光、底部暗边、hover 横向果冻抖动。类名加 .jelly 前缀避免撞名。
+   沿用站内 .btn 的尺寸 / 字距 / 箭头图标，表面换成「斜切叠影块」：
+   渐变描边 + 内凹面板 + 左下七层阶梯影 + hover 上浮与斜光扫过。
+   保留原作者的结构语言，配色换成站内的墨黑 / 纸色。类名 .slant 前缀防撞名。
    ========================================================================== */
-.btn.jelly{
-  border-radius:999px;
+.btn.slant{
+  --sbw:calc(3px * var(--u));
+  --shr:calc(13px * var(--u));
+  border:var(--sbw) solid transparent;
+  border-radius:var(--shr);
   clip-path:none;
-  isolation:auto;
-  transition:color .18s linear, box-shadow .2s;
-  --jt:rgba(255,255,255,.30);
-  --jb:rgba(0,0,0,.55);
-  --jring:0 0 0 0 rgba(0,0,0,0);
-  background:#151919;
-  color:#ECEAE7;
+  overflow:visible;
+  background:
+    linear-gradient(to bottom,var(--sface-hi,#F7F5F1),var(--sface-lo,#E2DED7)) padding-box,
+    linear-gradient(to bottom,var(--sframe-hi,#FFFFFF),var(--sframe-lo,#C6C1B8)) border-box;
   box-shadow:
-    inset 0 calc(10px * var(--u)) calc(10px * var(--u)) var(--jt),
-    inset 0 calc(-10px * var(--u)) calc(10px * var(--u)) var(--jb),
-    var(--jring),
-    0 calc(5px * var(--u)) calc(10px * var(--u)) rgba(5,5,5,.21);
+    inset 0 calc(3px * var(--u)) calc(10px * var(--u)) rgba(255,255,255,.38),
+    inset 0 calc(-4px * var(--u)) calc(12px * var(--u)) rgba(0,0,0,.16);
+  transform:rotate(-1.4deg) skewX(-3deg);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1), color .18s linear;
 }
-/* 顶部细高光 + 底部细反光，替代原来的斜切渐变扫过 */
-.btn.jelly::before{
-  content:"";position:absolute;z-index:2;inset:auto;
-  top:calc(7px * var(--u));left:15%;width:70%;height:2px;border-radius:50%;
-  background:rgba(250,250,250,.68);filter:blur(1px);background-image:none;
-  transition:none;
+/* 左下阶梯叠影（对应原版 .bg 的七层投影） */
+.btn.slant::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  border-radius:calc(var(--shr) * 1.06);
+  background:transparent;
+  background-image:none;
+  filter:blur(calc(.7px * var(--u)));
+  box-shadow:
+    calc(-6px * var(--u)) calc(5px * var(--u)) 0 0 var(--ss1,rgba(190,184,172,.46)),
+    calc(-12px * var(--u)) calc(10px * var(--u)) 0 0 var(--ss2,rgba(190,184,172,.35)),
+    calc(-18px * var(--u)) calc(15px * var(--u)) 0 0 var(--ss3,rgba(190,184,172,.26)),
+    calc(-25px * var(--u)) calc(20px * var(--u)) 0 0 var(--ss4,rgba(190,184,172,.18)),
+    calc(-32px * var(--u)) calc(25px * var(--u)) calc(2px * var(--u)) 0 var(--ss5,rgba(190,184,172,.12)),
+    calc(-40px * var(--u)) calc(31px * var(--u)) calc(3px * var(--u)) 0 var(--ss6,rgba(190,184,172,.07));
+  transition:box-shadow .3s ease;
 }
-.btn.jelly::after{
-  content:"";position:absolute;z-index:2;inset:auto;
-  bottom:calc(7px * var(--u));left:15%;width:70%;height:2px;border-radius:50%;
-  background:rgba(250,250,250,.16);filter:blur(1px);
+/* 斜光扫过 */
+.btn.slant::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border-radius:inherit;
+  background:linear-gradient(102deg,transparent 30%,rgba(255,255,255,.42) 46%,rgba(255,255,255,.12) 55%,transparent 72%);
+  opacity:0;transform:translateX(-45%);
+  transition:opacity .22s, transform .52s cubic-bezier(.2,.8,.3,1);
 }
-.btn.jelly:hover::before{background-position:0 0}
+.btn.slant:hover{
+  transform:rotate(-1.4deg) skewX(-3deg) translate(calc(4px * var(--u)),calc(-4px * var(--u)));
+}
+.btn.slant:hover::before{
+  box-shadow:
+    calc(-9px * var(--u)) calc(7px * var(--u)) 0 0 var(--ss1,rgba(190,184,172,.52)),
+    calc(-17px * var(--u)) calc(14px * var(--u)) 0 0 var(--ss2,rgba(190,184,172,.40)),
+    calc(-26px * var(--u)) calc(21px * var(--u)) 0 0 var(--ss3,rgba(190,184,172,.30)),
+    calc(-35px * var(--u)) calc(28px * var(--u)) 0 0 var(--ss4,rgba(190,184,172,.20)),
+    calc(-44px * var(--u)) calc(35px * var(--u)) calc(3px * var(--u)) 0 var(--ss5,rgba(190,184,172,.13)),
+    calc(-55px * var(--u)) calc(43px * var(--u)) calc(4px * var(--u)) 0 var(--ss6,rgba(190,184,172,.08));
+}
+.btn.slant:hover::after{opacity:1; transform:translateX(36%);}
+.btn.slant:active{
+  transform:rotate(-1.4deg) skewX(-3deg) translate(calc(1px * var(--u)),calc(-1px * var(--u)));
+  transition-duration:.12s;
+}
+.btn.slant:active::after{opacity:.55;}
+.btn.slant:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
 
-/* 纸色糖胶（浅底 / 深字） */
-.btn.jelly.jelly-paper{
-  --jt:rgba(255,255,255,.95);
-  --jb:rgba(21,25,25,.18);
-  --jring:inset 0 0 0 1px rgba(21,25,25,.26);
-  background:#E7E4DF;
-  color:#151919;
+.btn.slant.slant-ink{
+  --sface-hi:#333A3A; --sface-lo:#151919;
+  --sframe-hi:#626A6A; --sframe-lo:#141817;
+  --sshadow:#0A0E0D;
+  --ss1:rgba(0,0,0,.42); --ss2:rgba(0,0,0,.31); --ss3:rgba(0,0,0,.22);
+  --ss4:rgba(0,0,0,.15); --ss5:rgba(0,0,0,.10); --ss6:rgba(0,0,0,.06);
+  color:var(--bg);
 }
-/* 墨色糖胶放在深色区时补一圈浅描边，避免整块糊在底上 */
-.btn.jelly.jelly-ink{--jring:inset 0 0 0 1px rgba(236,234,231,.22)}
-.btn.jelly.on-dark.jelly-ink{--jring:inset 0 0 0 1px rgba(236,234,231,.22)}
+.btn.slant.slant-paper{
+  --sface-hi:#F8F6F2; --sface-lo:#E4E0D9;
+  --sframe-hi:#FFFFFF; --sframe-lo:#CBC6BD;
+  --sshadow:#C9C4BA;
+  --ss1:rgba(0,0,0,.26); --ss2:rgba(0,0,0,.19); --ss3:rgba(0,0,0,.14);
+  --ss4:rgba(0,0,0,.09); --ss5:rgba(0,0,0,.06); --ss6:rgba(0,0,0,.04);
+  color:var(--ink);
+}
+/* hover 时逐字依次轻抬 */
+.btn.slant .ch{
+  display:inline-block;
+  transition:transform .26s cubic-bezier(.2,.8,.3,1);
+  transition-delay:calc(var(--i,0) * 18ms);
+}
+.btn.slant:hover .ch{transform:translateY(calc(-1.5px * var(--u)));}
 
-.btn.jelly:hover{
-  animation:jelly-jello .9s both;
-}
-.btn.jelly:hover::before{background-position:0 0}
-
-.btn.jelly:active{
-  transform:scale(.97,.94);
-  animation:none;
-}
-.btn.jelly:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:3px;
-}
-
-@keyframes jelly-jello{
-  0%{transform:scale3d(1,1,1)}
-  30%{transform:scale3d(1.25,.75,1)}
-  40%{transform:scale3d(.75,1.25,1)}
-  50%{transform:scale3d(1.15,.85,1)}
-  65%{transform:scale3d(.95,1.05,1)}
-  75%{transform:scale3d(1.05,.95,1)}
-  100%{transform:scale3d(1,1,1)}
-}
 @media (prefers-reduced-motion: reduce){
-  .btn.jelly:hover{animation:none}
+  .btn.slant,.btn.slant:hover,.btn.slant:active{transform:rotate(-1.4deg) skewX(-3deg);}
+  .btn.slant::after{display:none;}
+  .btn.slant .ch{transition:none; transform:none!important;}
 }
 
 /* ==========================================================================
@@ -846,4 +868,26 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 
 @media (max-width:899px){
   .lb.tall .stage2 img{width:100%}
+}
+
+/* ==========================================================================
+   PLATE FRAME TILT
+   From Uiverse.io by kennyotsu - https://uiverse.io/kennyotsu/witty-deer-12
+   MIT License, Copyright (c) kennyotsu (kotsu)
+
+   原作是 25 格 hover tracker：鼠标落在哪一格，卡片就按那一格的角度翻。
+   这里保留「跟随鼠标的 3D 倾斜 + 离开回正」这套行为，改成连续角度（更顺），
+   只作用在作品图框上，角度按大图尺寸缩放；触屏与 reduced-motion 不启用。
+   ========================================================================== */
+.plate{perspective:calc(1200px * var(--u)); perspective-origin:50% 50%;}
+.plate .frame:not(.six),
+.plate .six-stage{
+  transform-style:preserve-3d;
+  will-change:transform;
+  transition:transform .5s cubic-bezier(.2,.8,.3,1);
+  backface-visibility:hidden;
+}
+@media (hover:none), (max-width:899px){
+  .plate{perspective:none;}
+  .plate .frame:not(.six), .plate .six-stage{transform:none!important;}
 }

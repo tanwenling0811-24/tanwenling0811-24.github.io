@@ -293,6 +293,48 @@
     set(0);
   });
 
+  /* ------------------------------------------------------ slant button -- */
+  /* 把按钮里的文字拆成单字，hover 时逐字轻抬（原版 Join Button 的字符节奏） */
+  document.querySelectorAll('.btn.slant > span').forEach(function (sp) {
+    var text = sp.textContent;
+    if (!text || sp.querySelector('.ch')) return;
+    sp.textContent = '';
+    Array.prototype.forEach.call(text, function (c, i) {
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.style.setProperty('--i', i);
+      s.textContent = c === ' ' ? '\u00a0' : c;
+      sp.appendChild(s);
+    });
+  });
+
+  /* -------------------------------------------------------- frame tilt -- */
+  var hoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (hoverFine && !RM) {
+    document.querySelectorAll('.plate .frame:not(.six), .plate .six-stage').forEach(function (fr) {
+      var raf = 0, tx = 0, ty = 0, live = false;
+      function apply() {
+        raf = 0;
+        fr.style.transform = 'rotateX(' + ty.toFixed(2) + 'deg) rotateY(' + tx.toFixed(2) + 'deg)';
+      }
+      fr.addEventListener('mousemove', function (e) {
+        var r = fr.getBoundingClientRect();
+        if (!r.width) return;
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        tx = px * 12;   /* ±6deg */
+        ty = -py * 18;  /* ±9deg */
+        if (!live) { live = true; fr.style.transition = 'transform .13s ease-out'; }
+        if (!raf) raf = requestAnimationFrame(apply);
+      });
+      fr.addEventListener('mouseleave', function () {
+        live = false;
+        fr.style.transition = 'transform .5s cubic-bezier(.2,.8,.3,1)';
+        fr.style.transform = '';
+      });
+    });
+  }
+
   /* ---------------------------------------------------------- six shots -- */
   document.querySelectorAll('.frame.six').forEach(function (box) {
     var shots = box.querySelectorAll('.six-stage img');
