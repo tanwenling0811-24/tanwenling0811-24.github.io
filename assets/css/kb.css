@@ -752,3 +752,59 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 @media (prefers-reduced-motion: reduce){
   .btn.jelly:hover{animation:none}
 }
+
+/* ==========================================================================
+   NOVA 电商详情页：长图不裁切，框内可滚，点开灯箱继续往下看
+   ========================================================================== */
+.plate [data-for].off{display:none}
+
+.plate .frame.long{
+  display:block;
+  overflow-y:auto;
+  overflow-x:hidden;
+  background:#F8F6F2;
+  padding:0;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(21,25,25,.35) transparent;
+  overscroll-behavior:contain;
+}
+.plate .frame.long img{
+  position:static;
+  width:100%;
+  height:auto;
+  max-width:none;
+  object-fit:fill;
+  display:block;
+  opacity:0;
+  transition:opacity .45s;
+}
+.plate .frame.long img.on{opacity:1}
+.plate .frame.long::-webkit-scrollbar{width:6px}
+.plate .frame.long::-webkit-scrollbar-track{background:transparent}
+.plate .frame.long::-webkit-scrollbar-thumb{background:rgba(21,25,25,.32);border-radius:3px}
+
+/* 灯箱里的超长图：stage 变成滚动区，图按屏宽铺开，纵向读得清 */
+.lb.tall .stage2{
+  display:block;
+  overflow-y:auto;
+  overflow-x:hidden;
+  align-items:flex-start;
+  justify-content:flex-start;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(21,25,25,.35) transparent;
+}
+.lb.tall .stage2 img{
+  display:block;
+  width:min(100%,calc(720px * var(--u)));
+  max-width:none;
+  max-height:none;
+  height:auto;
+  margin:0 auto;
+}
+.lb.tall .stage2::-webkit-scrollbar{width:8px}
+.lb.tall .stage2::-webkit-scrollbar-thumb{background:rgba(21,25,25,.3);border-radius:4px}
+
+@media (max-width:899px){
+  .lb.tall .stage2 img{width:100%}
+}

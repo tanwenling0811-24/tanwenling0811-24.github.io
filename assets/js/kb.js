@@ -56,7 +56,7 @@
       'xm-mock-1', 'xm-mock-2', 'xm-mock-3', 'xm-roadmap', 'xm-route'],
     nova: ['nova-01-overview', 'nova-02-positioning', 'nova-03-logo', 'nova-04-colour', 'nova-05-logo-rules',
       'nova-06-type', 'nova-07-applications', 'nova-08-packaging', 'nova-09-material', 'nova-10-dieline',
-      'nova-11-panel', 'nova-12-finish', 'nova-13-series', 'nova-14-retail'],
+      'nova-11-panel', 'nova-12-finish', 'nova-13-series', 'nova-14-retail', 'nova-15-detail'],
     arong: ['arong-summary', 'arong-01', 'arong-02', 'arong-03', 'arong-04', 'arong-05',
       'arong-06', 'arong-07', 'arong-goods'],
     shuibao: ['ip-board'],
@@ -65,7 +65,7 @@
     press: ['press-1', 'press-2', 'press-3', 'press-4']
   };
   var NAMES = {
-    banmu: '半亩茶 BANMU TEA', xm: '一城九福 CITY OF NINE', nova: 'NOVA 包装结构',
+    banmu: '半亩茶 BANMU TEA', xm: '一城九福 CITY OF NINE', nova: 'NOVA 品牌与包装',
     arong: '阿绒 A RONG', shuibao: '景田水宝 GANTEN', film: '泡泡玛特短片 ×2', press: '官方视频号 · 已发布'
   };
   var lb = document.getElementById('lb');
@@ -79,12 +79,18 @@
     var list = GAL[cur.key] || [];
     var name = list[cur.i];
     if (!name) return;
+    lb.classList.remove('tall');
     lbImg.src = IMG + name + '.webp';
     lbImg.alt = NAMES[cur.key] + ' ' + (cur.i + 1);
     lbNum.textContent = ('0' + (cur.i + 1)).slice(-2) + ' / ' + ('0' + list.length).slice(-2);
     lbTitle.textContent = NAMES[cur.key];
     lbCap.textContent = '← → 切换 · ESC 关闭';
   }
+  /* 超长图（如电商详情页）在灯箱里改成整屏滚动，缩成一条就没法看了 */
+  lbImg.addEventListener('load', function () {
+    var tall = lbImg.naturalWidth > 0 && lbImg.naturalHeight / lbImg.naturalWidth > 2.4;
+    lb.classList.toggle('tall', tall);
+  });
   function openLb(key, start) {
     if (!GAL[key]) return;
     cur.key = key; cur.i = Math.max(0, Math.min(GAL[key].length - 1, start || 0));
@@ -138,6 +144,13 @@
   window.addEventListener('wheel', function (e) {
     if (RM || lb.classList.contains('open')) return;
     if (e.ctrlKey) return;
+    /* 长图框自己先滚，滚到头再交给页面 */
+    var sc = e.target.closest('.frame.long');
+    if (sc && sc.scrollHeight > sc.clientHeight + 1) {
+      var atTop = sc.scrollTop <= 0;
+      var atBot = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
+      if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) return;
+    }
     if (e.target.closest('.track, .rail')) {
       var el = e.target.closest('.track, .rail');
       if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -259,12 +272,17 @@
     var plate = document.querySelector('[data-plate="' + key + '"]');
     if (!plate) return;
     var imgs = plate.querySelectorAll('.frame img');
+    var forEls = plate.querySelectorAll('[data-for]');
     var capNo = plate.querySelector('.cap b');
     var capTx = plate.querySelector('.cap p');
     var btns = rail.querySelectorAll('button');
     function set(i) {
       btns.forEach(function (b, k) { b.classList.toggle('on', k === i); });
       imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
+      forEls.forEach(function (el) {
+        var show = el.getAttribute('data-for').split(',').some(function (v) { return parseInt(v, 10) === i; });
+        el.classList.toggle('off', !show);
+      });
       var im = imgs[i];
       if (im) {
         if (capNo) capNo.textContent = ('0' + (i + 1)).slice(-2);
