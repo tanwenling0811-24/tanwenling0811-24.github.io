@@ -306,6 +306,59 @@
     });
   }
 
+  /* --------------------------------------------------------- text scatter -- */
+  /* From React Bits Pro / Text Scatter - letters scatter, then fall back. */
+  var canHover = !window.matchMedia || window.matchMedia('(hover:hover)').matches;
+  if (canHover) {
+    var SC_VEL = 17;      /* 散开的幅度基准（px） */
+    var SC_ROT = 30;      /* 最大旋转角度 */
+    var SC_HOLD = 820;    /* 散开后停多久开始回位（ms） */
+    document.querySelectorAll('.tag').forEach(function (tag) {
+      var text = tag.textContent;
+      if (!text || tag.querySelector('.sc-ch')) return;
+      tag.textContent = '';
+      var chars = [];
+      Array.prototype.forEach.call(text, function (ch) {
+        var i = document.createElement('i');
+        i.className = 'sc-ch';
+        i.textContent = ch;
+        tag.appendChild(i);
+        chars.push(i);
+      });
+      var timer = null;
+      function scatter() {
+        clearTimeout(timer);
+        tag.classList.add('is-sc');
+        var n = chars.length, mid = (n - 1) / 2;
+        chars.forEach(function (ch, i) {
+          var dir = i - mid;                                  /* 离中心的字位移更大，字距整体拉开 */
+          var spread = mid > 0 ? dir / mid : 0;
+          var dx = spread * SC_VEL * 0.62 + (Math.random() * 2 - 1) * 1.2;
+          var dy = (Math.random() * 2 - 1) * SC_VEL * 0.13;
+          var rot = (Math.random() * 2 - 1) * SC_ROT * 0.26;
+          ch.style.transitionDuration = '.34s';
+          ch.style.transitionTimingFunction = 'cubic-bezier(.14,.9,.2,1)';
+          ch.style.transform = 'translate(' + dx.toFixed(1) + 'px,' +
+            dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+        });
+        timer = setTimeout(reset, SC_HOLD);
+      }
+      function reset() {
+        clearTimeout(timer);
+        tag.classList.remove('is-sc');
+        chars.forEach(function (ch) {
+          ch.style.transitionDuration = '1s';
+          ch.style.transitionTimingFunction = 'cubic-bezier(.16,1.12,.3,1)';
+          ch.style.transform = '';
+        });
+      }
+      tag.addEventListener('mouseenter', scatter);
+      tag.addEventListener('mouseleave', reset);
+      tag.addEventListener('focusin', scatter);
+      tag.addEventListener('focusout', reset);
+    });
+  }
+
   /* --------------------------------------------------------------- rail -- */
   document.querySelectorAll('.rail').forEach(function (rail) {
     var key = rail.getAttribute('data-rail');

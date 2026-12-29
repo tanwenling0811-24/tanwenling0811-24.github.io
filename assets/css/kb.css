@@ -980,3 +980,27 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
   .w-note .wn-a{display:none}
   .w-note .wn-b{display:inline}
 }
+
+/* ==========================================================================
+   TEXT SCATTER（工具 / 技能标签）
+   参考 React Bits Pro / Text Scatter：指上去字散开，等一下再弹回原位。
+   本站是静态站，按同样行为手写一份（velocity / rotation / returnAfter 可调）。
+   ========================================================================== */
+.tag{
+  position:relative;
+  transition:border-color .4s ease,background-color .4s ease,color .4s ease;
+}
+.tag:hover,.tag:focus-visible{z-index:5}
+.tag .sc-ch{
+  display:inline-block;white-space:pre;will-change:transform;
+  transition:transform 1s cubic-bezier(.16,1.12,.3,1);
+}
+.tag.is-sc{
+  border-color:rgba(21,25,25,.34);
+  background:rgba(255,255,255,.62);
+  box-shadow:0 7px 16px rgba(21,25,25,.09);
+  color:var(--ink);
+}
+@media (prefers-reduced-motion:reduce){
+  .tag .sc-ch{transition:none!important;transform:none!important}
+}
