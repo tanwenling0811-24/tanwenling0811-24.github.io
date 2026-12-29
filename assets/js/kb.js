@@ -56,7 +56,8 @@
       'xm-mock-1', 'xm-mock-2', 'xm-mock-3', 'xm-roadmap', 'xm-route'],
     nova: ['nova-01-overview', 'nova-02-positioning', 'nova-03-logo', 'nova-04-colour', 'nova-05-logo-rules',
       'nova-06-type', 'nova-07-applications', 'nova-08-packaging', 'nova-09-material', 'nova-10-dieline',
-      'nova-11-panel', 'nova-12-finish', 'nova-13-series', 'nova-14-retail', 'nova-15-detail'],
+      'nova-11-panel', 'nova-12-finish', 'nova-13-series', 'nova-14-retail',
+      'nova-detail-1', 'nova-detail-2', 'nova-detail-3', 'nova-detail-4', 'nova-detail-5', 'nova-detail-6'],
     arong: ['arong-summary', 'arong-01', 'arong-02', 'arong-03', 'arong-04', 'arong-05',
       'arong-06', 'arong-07', 'arong-goods'],
     shuibao: ['ip-board'],
@@ -144,13 +145,6 @@
   window.addEventListener('wheel', function (e) {
     if (RM || lb.classList.contains('open')) return;
     if (e.ctrlKey) return;
-    /* 长图框自己先滚，滚到头再交给页面 */
-    var sc = e.target.closest('.frame.long');
-    if (sc && sc.scrollHeight > sc.clientHeight + 1) {
-      var atTop = sc.scrollTop <= 0;
-      var atBot = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1;
-      if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) return;
-    }
     if (e.target.closest('.track, .rail')) {
       var el = e.target.closest('.track, .rail');
       if (el.scrollWidth > el.clientWidth && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -271,7 +265,7 @@
     var key = rail.getAttribute('data-rail');
     var plate = document.querySelector('[data-plate="' + key + '"]');
     if (!plate) return;
-    var imgs = plate.querySelectorAll('.frame img');
+    var imgs = plate.querySelectorAll('.frame > img');
     var forEls = plate.querySelectorAll('[data-for]');
     var capNo = plate.querySelector('.cap b');
     var capTx = plate.querySelector('.cap p');
@@ -284,15 +278,41 @@
         el.classList.toggle('off', !show);
       });
       var im = imgs[i];
-      if (im) {
+      if (!im) {
+        var s6 = plate.querySelector('.frame.six .six-stage img.on');
         if (capNo) capNo.textContent = ('0' + (i + 1)).slice(-2);
-        if (capTx) capTx.textContent = im.getAttribute('data-cap') || '';
+        if (capTx) capTx.textContent = (s6 && s6.getAttribute('data-cap')) || '';
+        return;
       }
+      if (capNo) capNo.textContent = ('0' + (i + 1)).slice(-2);
+      if (capTx) capTx.textContent = im.getAttribute('data-cap') || '';
     }
     btns.forEach(function (b, i) {
       b.addEventListener('click', function () { set(i); });
     });
     set(0);
+  });
+
+  /* ---------------------------------------------------------- six shots -- */
+  document.querySelectorAll('.frame.six').forEach(function (box) {
+    var shots = box.querySelectorAll('.six-stage img');
+    var navs = box.querySelectorAll('.six-nav button');
+    var plate = box.closest('.plate');
+    var capNo = plate ? plate.querySelector('.cap b') : null;
+    var capTx = plate ? plate.querySelector('.cap p') : null;
+    function go(k) {
+      shots.forEach(function (im, i) { im.classList.toggle('on', i === k); });
+      navs.forEach(function (b, i) {
+        b.classList.toggle('on', i === k);
+        b.setAttribute('aria-selected', i === k ? 'true' : 'false');
+      });
+      if (capNo) capNo.textContent = '06';
+      if (capTx) capTx.textContent = shots[k].getAttribute('data-cap') || '';
+    }
+    navs.forEach(function (b, i) {
+      b.addEventListener('click', function () { go(i); });
+    });
+    go(0);
   });
 
   /* -------------------------------------------------------------- video -- */

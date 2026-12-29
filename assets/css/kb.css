@@ -754,34 +754,73 @@ html.booting .h1 .sc,html.booting .hero-ui > *,html.booting .hero-obj img,html.b
 }
 
 /* ==========================================================================
-   NOVA 电商详情页：长图不裁切，框内可滚，点开灯箱继续往下看
+   NOVA 电商详情页：六屏逐屏点看（不裁切、不内嵌滚动）
    ========================================================================== */
 .plate [data-for].off{display:none}
 
-.plate .frame.long{
+.plate .frame.six{
+  aspect-ratio:auto;
   display:block;
-  overflow-y:auto;
-  overflow-x:hidden;
   background:#F8F6F2;
-  padding:0;
-  scrollbar-width:thin;
-  scrollbar-color:rgba(21,25,25,.35) transparent;
-  overscroll-behavior:contain;
+  padding:calc(20px * var(--u)) calc(18px * var(--u)) calc(14px * var(--u));
 }
-.plate .frame.long img{
-  position:static;
+.six-stage{
+  position:relative;
+  margin:0 auto;
   width:100%;
-  height:auto;
-  max-width:none;
-  object-fit:fill;
-  display:block;
-  opacity:0;
-  transition:opacity .45s;
+  max-width:calc(520px * var(--u));
+  aspect-ratio:1373 / 1744;
+  background:#F8F6F2;
 }
-.plate .frame.long img.on{opacity:1}
-.plate .frame.long::-webkit-scrollbar{width:6px}
-.plate .frame.long::-webkit-scrollbar-track{background:transparent}
-.plate .frame.long::-webkit-scrollbar-thumb{background:rgba(21,25,25,.32);border-radius:3px}
+.six-stage img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  transition:opacity .38s;
+}
+.six-stage img.on{opacity:1}
+.six-nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:calc(6px * var(--u));
+  margin-top:calc(16px * var(--u));
+}
+.six-nav button{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:var(--mid2);
+  font-family:var(--cn);
+  font-size:max(11px, calc(12px * var(--u)));
+  line-height:1;
+  padding:calc(8px * var(--u)) calc(13px * var(--u));
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .25s, color .25s;
+}
+.six-nav button b{
+  font-family:"Archivo Black", sans-serif;
+  font-weight:400;
+  font-size:max(9px, calc(10px * var(--u)));
+  letter-spacing:.1em;
+  margin-right:calc(6px * var(--u));
+}
+.six-nav button:hover{color:var(--ink)}
+.six-nav button.on{background:var(--ink);color:var(--bg)}
+.six-nav button.on:hover{color:var(--bg)}
+.six-nav button:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+@media (max-width:899px){
+  .plate .frame.six{padding:0}
+  .six-stage{max-width:none}
+  .six-nav{gap:6px; margin-top:12px; padding:0 4px}
+  .six-nav button{font-size:11px; padding:7px 10px}
+  .six-nav button b{margin-right:5px}
+}
 
 /* 灯箱里的超长图：stage 变成滚动区，图按屏宽铺开，纵向读得清 */
 .lb.tall .stage2{
