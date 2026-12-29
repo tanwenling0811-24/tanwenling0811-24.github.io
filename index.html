@@ -84,37 +84,53 @@
               <svg class="star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 8.8L24 12l-9.4 3.2L12 24l-2.6-8.8L0 12l9.4-3.2z"/></svg>
               01 / SELECTED WORK
             </p>
-            <h2 class="w-title" data-scatter>SIX <em>pieces.</em></h2>
-            <p class="w-sub">六个项目 · 五种能力 — 移到标题看预览，点开就是这一套的整套物料</p>
+            <h2 class="w-title" data-scatter>FIVE <em>pieces.</em></h2>
+            <p class="w-sub">五个项目 · 五种能力 — 拖一下转动墙面，点开就是这一套的整套物料</p>
           </div>
           <a class="tlink w-more" href="assets/pdf/tangwenlin-portfolio-2026-bw.pdf" download>整套 PDF · 31 页
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0l-6-6m6 6l-6 6"/></svg>
           </a>
         </div>
 
-        <div class="arc" id="arc">
-          <ul class="arc-list">
-            <li><a href="#" data-gal="banmu"><b>01</b><span>半亩茶</span></a></li>
-            <li><a href="#" data-gal="xm"><b>02</b><span>一城九福</span></a></li>
-            <li><a href="#" data-gal="nova"><b>03</b><span>NOVA</span></a></li>
-            <li><a href="#" data-gal="arong"><b>04</b><span>阿绒</span></a></li>
-            <li><a href="#" data-gal="shuibao"><b>05</b><span>景田水宝</span></a></li>
-            <li><a href="#" data-gal="film"><b>06</b><span>泡泡玛特短片 ×2</span></a></li>
-          </ul>
-          <div class="arc-view">
-            <div class="arc-shot">
-              <img class="on" src="assets/img/banmu-01-cover.webp" alt="半亩茶视觉识别手册封面" data-fit="cover-top" loading="lazy">
+        <!-- 曲面画廊（参考 React Bits Pro / Concave Carousel）：观众站在墙内侧，
+             五张封面沿弧线环绕，中间的最近最亮，两端往后弯、渐暗 -->
+        <div class="ccv" id="arc">
+          <div class="ccv-stage" id="ccvStage">
+            <button class="ccv-card on" type="button" data-gal="banmu"
+              data-name="半亩茶 BANMU TEA" data-tag="品牌全案 · 13 张" data-go="看整套 13 张">
+              <img src="assets/img/banmu-01-cover.webp" alt="半亩茶视觉识别手册封面" style="object-position:center top" loading="lazy">
+              <span class="ccv-badge"><b>01</b><i>半亩茶</i></span>
+            </button>
+            <button class="ccv-card" type="button" data-gal="xm"
+              data-name="一城九福 CITY OF NINE" data-tag="字体与海报 · 23 张" data-go="看整套 23 张">
               <img src="assets/img/xm-cover.webp" alt="一城九福九个吉祥字海报" loading="lazy">
+              <span class="ccv-badge"><b>02</b><i>一城九福</i></span>
+            </button>
+            <button class="ccv-card" type="button" data-gal="nova"
+              data-name="NOVA 品牌与包装" data-tag="品牌与包装 · 20 张" data-go="看整套 20 张">
               <img src="assets/img/nova-14-retail.webp" alt="NOVA 三型号货架陈列" loading="lazy">
+              <span class="ccv-badge"><b>03</b><i>NOVA</i></span>
+            </button>
+            <button class="ccv-card" type="button" data-gal="arong"
+              data-name="阿绒 A RONG" data-tag="IP 形象全案 · 9 张" data-go="看整套 9 张">
               <img src="assets/img/arong-01.webp" alt="阿绒：羊兜帽小猫从云巷下凡" loading="lazy">
-              <img src="assets/img/ip-board.webp" alt="景田水宝 IP 延展" loading="lazy">
-              <img src="assets/img/dgr-scene1.webp" alt="打工人短片成片画面" data-fit="cover" loading="lazy">
-            </div>
-            <div class="arc-foot"><strong id="arcName">半亩茶 BANMU TEA</strong><span id="arcTag">品牌全案 · 13 张</span><span id="arcGo">看整套 13 张</span></div>
+              <span class="ccv-badge"><b>04</b><i>阿绒</i></span>
+            </button>
+            <button class="ccv-card" type="button" data-gal="film"
+              data-name="泡泡玛特短片 ×2" data-tag="影像动效 · 9 张过程" data-go="看 9 张过程">
+              <img src="assets/img/dgr-scene1.webp" alt="打工人短片成片画面" loading="lazy">
+              <span class="ccv-badge"><b>05</b><i>泡泡玛特短片 ×2</i></span>
+            </button>
+          </div>
+          <div class="ccv-cap">
+            <strong id="arcName">半亩茶 BANMU TEA</strong>
+            <span id="arcTag">品牌全案 · 13 张</span>
+            <span id="arcGo">看整套 13 张</span>
+            <em id="arcCount">01 / 05</em>
           </div>
         </div>
 
-        <div class="w-note"><span>01 — 06</span><span class="wn-a">悬停切换预览 · 点开看整套</span><span class="wn-b">点开看整套</span></div>
+        <div class="w-note"><span>01 — 05</span><span class="wn-a">拖一下转动墙面 · 点开看整套</span><span class="wn-b">点开看整套</span></div>
 
         <!-- From Uiverse.io by GreyD097 - https://uiverse.io/GreyD097/great-rat-93
              MIT License, Copyright (c) GreyD097 -->

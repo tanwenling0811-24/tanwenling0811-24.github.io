@@ -260,51 +260,92 @@
     }, true);
   }
 
-  /* ------------------------------------------------------------ arc list -- */
+  /* -------------------------------------------------- concave carousel -- */
+  /* 参考 React Bits Pro / Concave Carousel：一面绕着观众弯的展墙。
+     每张卡按它离中心几张算角度，沿半径 R 的圆弧摆位并向内转，观众站在弧心看得见。 */
   var arc = document.getElementById('arc');
-  var arcItems = arc ? [].slice.call(arc.querySelectorAll('.arc-list li')) : [];
-  var arcShots = arc ? [].slice.call(arc.querySelectorAll('.arc-shot img')) : [];
-  var arcBlurs = arcShots.map(function (im) {
-    var bl = document.createElement('i');
-    bl.className = 'bl';
-    bl.style.backgroundImage = 'url("' + im.getAttribute('src') + '")';
-    im.parentNode.insertBefore(bl, im);
-    return bl;
-  });
+  var arcItems = arc ? [].slice.call(arc.querySelectorAll('.ccv-card')) : [];
   var arcName = document.getElementById('arcName');
-  var arcGo = document.getElementById('arcGo');
-  var ARC_NAMES = ['半亩茶 BANMU TEA', '一城九福 CITY OF NINE', 'NOVA 品牌与包装',
-    '阿绒 A RONG', '景田水宝 GANTEN', '泡泡玛特短片 ×2'];
-  var ARC_GO = ['看整套 13 张', '看整套 23 张', '看整套 20 张', '看整套 9 张',
-    '看 1 张体系图', '看 9 张过程'];
-  var ARC_TAGS = ['品牌全案 · 13 张', '字体与海报 · 23 张', '品牌与包装 · 20 张',
-    'IP 形象全案 · 9 张', 'IP 延展 · 1 张体系图', '影像动效 · 9 张过程'];
   var arcTag = document.getElementById('arcTag');
+  var arcGo = document.getElementById('arcGo');
+  var arcCount = document.getElementById('arcCount');
   var arcIdx = 0;
+  var ARC_STEP = 18;    /* 相邻两张之间的夹角 */
+  var ARC_R = 1150;     /* 弧半径：间距够一张卡宽才不会互相压住，两端自然延伸出画面 */
+  var arcHover = !window.matchMedia || window.matchMedia('(hover:hover)').matches;
+  var arcJustDragged = false;
+
+  function arcLayout() {
+    var n = arcItems.length;
+    if (!n) return;
+    arcItems.forEach(function (card, i) {
+      var d = ((i - arcIdx) % n + n) % n;
+      if (d > n / 2) d -= n;                  /* 换算成 -2 … 2 的最短距离 */
+      var ang = d * ARC_STEP;
+      var rad = ang * Math.PI / 180;
+      var x = ARC_R * Math.sin(rad);  /* 沿弧横向位置 */
+      var z = ARC_R * (Math.cos(rad) - 1);     /* 离中心越远越往后退 */
+      card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' +
+        (Math.abs(d) * 5).toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + ang.toFixed(2) + 'deg)';
+      card.style.opacity = (1 - Math.min(0.5, Math.abs(d) * 0.19)).toFixed(2);
+      card.style.zIndex = String(20 - Math.abs(d));
+      card.classList.toggle('on', d === 0);
+      card.setAttribute('aria-current', d === 0 ? 'true' : 'false');
+      card.setAttribute('data-d', String(d));
+    });
+  }
 
   function arcSelect(i) {
     if (!arcItems.length) return;
     arcIdx = ((i % arcItems.length) + arcItems.length) % arcItems.length;
-    arcItems.forEach(function (li, k) { li.classList.toggle('on', k === arcIdx); });
-    arcShots.forEach(function (im, k) { im.classList.toggle('on', k === arcIdx); });
-    arcBlurs.forEach(function (bl, k) { bl.classList.toggle('on', k === arcIdx); });
-    if (arcName) arcName.textContent = ARC_NAMES[arcIdx] || '';
-    if (arcTag) arcTag.textContent = ARC_TAGS[arcIdx] || '';
-    if (arcGo) arcGo.textContent = ARC_GO[arcIdx] || '';
+    arcLayout();
+    var on = arcItems[arcIdx];
+    if (on) {
+      if (arcName) arcName.textContent = on.getAttribute('data-name') || '';
+      if (arcTag) arcTag.textContent = on.getAttribute('data-tag') || '';
+      if (arcGo) arcGo.textContent = on.getAttribute('data-go') || '';
+    }
+    if (arcCount) {
+      arcCount.textContent = ('0' + (arcIdx + 1)).slice(-2) + ' / ' + ('0' + arcItems.length).slice(-2);
+    }
   }
-  arcItems.forEach(function (li, i) {
-    li.addEventListener('mouseenter', function () { arcSelect(i); });
-    li.addEventListener('focusin', function () { arcSelect(i); });
+
+  var downIdx = -1;   /* 指针按下那一刻谁在中间：focus/click 都在 press 之后才发生，只能这样才能判断"点前是不是已经居中" */
+  arcItems.forEach(function (card, i) {
+    /* 悬停不转墙（鼠标横扫会带着墙乱转），只提亮；点一下才转过去 */
+    card.addEventListener('pointerdown', function () { downIdx = arcIdx; });
+    card.addEventListener('focus', function () { arcSelect(i); });
+    card.addEventListener('click', function (e) {
+      if (arcJustDragged) { e.preventDefault(); e.stopPropagation(); return; }
+      var wasCentre = i === (downIdx >= 0 ? downIdx : arcIdx);
+      downIdx = -1;
+      /* 点的不是中间那张，就先把墙转到它那儿；已经在中间的才交给灯箱 */
+      if (!wasCentre) {
+        e.preventDefault(); e.stopPropagation();
+        arcSelect(i);
+      }
+    });
   });
-  arcSelect(0);
-  /* 点预览图＝打开当前这一项（手机上没有 hover，靠点开） */
-  var arcShot = arc ? arc.querySelector('.arc-shot') : null;
-  if (arcShot) {
-    arcShot.addEventListener('click', function () {
-      var a = arcItems[arcIdx] && arcItems[arcIdx].querySelector('a');
-      if (a) a.click();
+
+  /* 按住拖一下也能转墙：鼠标事件挂到文档上，拖出卡片也不会断 */
+  var dragOn = false, dragFrom = 0, dragMoved = 0;
+  if (arc && arcHover) {
+    arc.addEventListener('mousedown', function (e) {
+      dragOn = true; dragFrom = e.clientX; dragMoved = 0;
+    });
+    document.addEventListener('mousemove', function (e) {
+      if (dragOn) dragMoved = e.clientX - dragFrom;
+    });
+    document.addEventListener('mouseup', function () {
+      if (dragOn && Math.abs(dragMoved) > 42) {
+        arcSelect(arcIdx + (dragMoved < 0 ? 1 : -1));
+        arcJustDragged = true;
+        setTimeout(function () { arcJustDragged = false; }, 90);
+      }
+      dragOn = false; dragFrom = 0;
     });
   }
+  arcSelect(0);
 
   /* --------------------------------------------------------- text scatter -- */
   /* From React Bits Pro / Text Scatter - letters scatter, then fall back. */
@@ -690,7 +731,7 @@
       ['.card, .thumbs img, [data-gal]', '打开'],
       
       ['.btn, .nav a, .pdf', '前往'],
-      ['.arc-list li', '切换']
+      ['.ccv-card', '切换']
     ];
     document.addEventListener('pointerover', function (e) {
       var t = e.target, label = '';
